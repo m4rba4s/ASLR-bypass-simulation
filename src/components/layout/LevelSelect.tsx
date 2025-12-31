@@ -1,0 +1,228 @@
+import type { LevelId, LevelStatus } from '@/types';
+import { LEVEL_CONFIGS } from '@/data/levels';
+import { Card, Button } from '@/components/common';
+
+interface LevelSelectProps {
+  levelStatuses: Record<LevelId, LevelStatus>;
+  onSelectLevel: (levelId: LevelId) => void;
+}
+
+export function LevelSelect({ levelStatuses, onSelectLevel }: LevelSelectProps) {
+  const levels = Object.values(LEVEL_CONFIGS);
+
+  const getStatusIcon = (status: LevelStatus) => {
+    switch (status) {
+      case 'completed':
+        return (
+          <div className="w-8 h-8 rounded-full bg-accent-success/20 flex items-center justify-center">
+            <svg
+              className="w-5 h-5 text-accent-success"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+            </svg>
+          </div>
+        );
+      case 'in_progress':
+        return (
+          <div className="w-8 h-8 rounded-full bg-accent-warning/20 flex items-center justify-center">
+            <div className="w-3 h-3 bg-accent-warning rounded-full animate-pulse" />
+          </div>
+        );
+      case 'available':
+        return (
+          <div className="w-8 h-8 rounded-full bg-accent-primary/20 flex items-center justify-center">
+            <svg
+              className="w-5 h-5 text-accent-primary"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 5l7 7m0 0l-7 7m7-7H3" />
+            </svg>
+          </div>
+        );
+      case 'locked':
+        return (
+          <div className="w-8 h-8 rounded-full bg-bg-secondary flex items-center justify-center">
+            <svg
+              className="w-5 h-5 text-text-secondary"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={2}
+                d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"
+              />
+            </svg>
+          </div>
+        );
+    }
+  };
+
+  const getStatusText = (status: LevelStatus) => {
+    switch (status) {
+      case 'completed':
+        return 'Completed';
+      case 'in_progress':
+        return 'In Progress';
+      case 'available':
+        return 'Available';
+      case 'locked':
+        return 'Locked';
+    }
+  };
+
+  return (
+    <div className="min-h-screen bg-bg-primary">
+      {/* Hero section */}
+      <div className="bg-gradient-to-b from-bg-secondary to-bg-primary py-16 px-4">
+        <div className="max-w-4xl mx-auto text-center">
+          <h1 className="text-4xl font-bold text-text-primary font-mono mb-4">
+            ASLR Bypass Simulator
+          </h1>
+          <p className="text-text-secondary text-lg max-w-2xl mx-auto">
+            Learn memory exploitation techniques through interactive challenges.
+            Master format string attacks, partial overwrites, heap spraying, and ROP chains
+            in a safe, simulated environment.
+          </p>
+          <div className="mt-8 flex justify-center gap-4">
+            <div className="px-4 py-2 bg-accent-success/10 border border-accent-success/30 rounded-lg">
+              <span className="text-accent-success text-sm">100% Client-Side</span>
+            </div>
+            <div className="px-4 py-2 bg-accent-primary/10 border border-accent-primary/30 rounded-lg">
+              <span className="text-accent-primary text-sm">No Real Exploits</span>
+            </div>
+            <div className="px-4 py-2 bg-accent-warning/10 border border-accent-warning/30 rounded-lg">
+              <span className="text-accent-warning text-sm">Educational Only</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Level grid */}
+      <div className="max-w-6xl mx-auto px-4 py-12">
+        <h2 className="text-2xl font-bold text-text-primary font-mono mb-8">
+          Select a Level
+        </h2>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {levels.map((level) => {
+            const status = levelStatuses[level.id];
+            const isPlayable = status !== 'locked';
+
+            return (
+              <Card
+                key={level.id}
+                className={`
+                  transition-all duration-200
+                  ${isPlayable ? 'hover:border-accent-primary cursor-pointer' : 'opacity-60'}
+                `}
+                padding="none"
+              >
+                <div
+                  onClick={() => isPlayable && onSelectLevel(level.id)}
+                  className="p-6"
+                >
+                  {/* Header */}
+                  <div className="flex items-start justify-between mb-4">
+                    <div className="flex items-center gap-3">
+                      <span className="text-3xl font-bold text-text-secondary font-mono">
+                        {level.id}
+                      </span>
+                      {getStatusIcon(status)}
+                    </div>
+                    <span
+                      className={`
+                        text-xs px-2 py-1 rounded
+                        ${status === 'completed' ? 'bg-accent-success/20 text-accent-success' : ''}
+                        ${status === 'in_progress' ? 'bg-accent-warning/20 text-accent-warning' : ''}
+                        ${status === 'available' ? 'bg-accent-primary/20 text-accent-primary' : ''}
+                        ${status === 'locked' ? 'bg-bg-secondary text-text-secondary' : ''}
+                      `}
+                    >
+                      {getStatusText(status)}
+                    </span>
+                  </div>
+
+                  {/* Title */}
+                  <h3 className="text-lg font-bold text-text-primary mb-1">
+                    {level.title}
+                  </h3>
+                  <p className="text-text-secondary text-sm mb-4">
+                    {level.subtitle}
+                  </p>
+
+                  {/* Description preview */}
+                  <p className="text-text-secondary text-sm line-clamp-3">
+                    {level.description.split('\n')[0]}
+                  </p>
+
+                  {/* Action */}
+                  {isPlayable && (
+                    <Button
+                      variant={status === 'completed' ? 'secondary' : 'primary'}
+                      className="w-full mt-4"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        onSelectLevel(level.id);
+                      }}
+                    >
+                      {status === 'completed' ? 'Replay' : status === 'in_progress' ? 'Continue' : 'Start'}
+                    </Button>
+                  )}
+                </div>
+              </Card>
+            );
+          })}
+        </div>
+
+        {/* Progress summary */}
+        <div className="mt-12 p-6 bg-bg-card border border-border-color rounded-xl">
+          <h3 className="text-lg font-bold text-text-primary mb-4">Your Progress</h3>
+          <div className="grid grid-cols-5 gap-4">
+            {levels.map((level) => {
+              const status = levelStatuses[level.id];
+              return (
+                <div key={level.id} className="text-center">
+                  <div
+                    className={`
+                      w-full aspect-square rounded-lg flex items-center justify-center text-2xl font-bold
+                      ${status === 'completed' ? 'bg-accent-success/20 text-accent-success' : ''}
+                      ${status === 'in_progress' ? 'bg-accent-warning/20 text-accent-warning' : ''}
+                      ${status === 'available' ? 'bg-accent-primary/20 text-accent-primary' : ''}
+                      ${status === 'locked' ? 'bg-bg-secondary text-text-secondary' : ''}
+                    `}
+                  >
+                    {status === 'completed' ? '✓' : level.id}
+                  </div>
+                  <div className="text-xs text-text-secondary mt-2 truncate">
+                    {level.title.split(' ')[0]}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* Disclaimer */}
+        <div className="mt-12 p-6 bg-accent-danger/5 border border-accent-danger/20 rounded-xl">
+          <h3 className="text-lg font-bold text-accent-danger mb-2">
+            Educational Purpose Only
+          </h3>
+          <p className="text-text-secondary text-sm">
+            This simulator is designed to teach security professionals about memory
+            exploitation techniques for defensive purposes. All simulations run entirely
+            in your browser with no real code execution. Understanding these techniques
+            helps you build more secure software and defend against attacks.
+          </p>
+        </div>
+      </div>
+    </div>
+  );
+}

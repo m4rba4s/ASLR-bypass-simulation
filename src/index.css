@@ -1,0 +1,145 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Base styles */
+:root {
+  font-family: 'JetBrains Mono', 'Fira Code', Monaco, Consolas, monospace;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  @apply bg-bg-primary text-text-primary;
+  min-height: 100vh;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-bg-secondary;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-border-color rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-text-secondary;
+}
+
+/* Custom selection */
+::selection {
+  @apply bg-accent-primary/30;
+}
+
+/* Focus styles */
+*:focus-visible {
+  @apply outline-none ring-2 ring-accent-primary/50 ring-offset-2 ring-offset-bg-primary;
+}
+
+/* Input range custom styling */
+input[type='range'] {
+  @apply appearance-none bg-transparent cursor-pointer;
+}
+
+input[type='range']::-webkit-slider-runnable-track {
+  @apply h-2 bg-bg-secondary rounded-full;
+}
+
+input[type='range']::-webkit-slider-thumb {
+  @apply appearance-none w-4 h-4 bg-accent-primary rounded-full -mt-1;
+  box-shadow: 0 0 10px rgba(99, 102, 241, 0.5);
+}
+
+input[type='range']::-moz-range-track {
+  @apply h-2 bg-bg-secondary rounded-full;
+}
+
+input[type='range']::-moz-range-thumb {
+  @apply w-4 h-4 bg-accent-primary rounded-full border-none;
+  box-shadow: 0 0 10px rgba(99, 102, 241, 0.5);
+}
+
+/* Grid utilities */
+.grid-cols-16 {
+  grid-template-columns: repeat(16, minmax(0, 1fr));
+}
+
+/* Line clamp */
+.line-clamp-3 {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Animation utilities */
+@keyframes pulse-glow {
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(99, 102, 241, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 40px rgba(99, 102, 241, 0.6);
+  }
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+/* Terminal cursor blink */
+@keyframes cursor-blink {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+
+.animate-cursor {
+  animation: cursor-blink 1s step-end infinite;
+}
+
+/* Code highlighting for format strings */
+.format-specifier {
+  @apply text-accent-primary font-bold;
+}
+
+.memory-address {
+  @apply font-mono text-accent-success;
+}
+
+.memory-value {
+  @apply font-mono text-text-primary;
+}
+
+/* Hex dump styling */
+.hex-dump {
+  font-feature-settings: 'tnum' 1;
+}
+
+/* Responsive typography */
+@media (max-width: 640px) {
+  .font-mono {
+    font-size: 0.875rem;
+  }
+}
+
+/* Print styles - hide for printing */
+@media print {
+  body {
+    @apply bg-white text-black;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+}
