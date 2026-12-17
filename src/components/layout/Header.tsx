@@ -11,6 +11,7 @@ export function Header({ currentLevel, onHomeClick }: HeaderProps) {
   const isSuite = import.meta.env.BASE_URL.startsWith('/labs/');
   const portalUrl = isSuite ? '/' : 'https://low-level-labs.org/';
   const kaslrUrl = isSuite ? '/labs/kaslr/' : 'https://low-level-labs.org/labs/kaslr/';
+  const contactUrl = `${portalUrl}#contact`;
 
   useEffect(() => {
     if (!showHelp) return;
@@ -43,9 +44,16 @@ export function Header({ currentLevel, onHomeClick }: HeaderProps) {
               KASLR Lab
             </a>
           </nav>
-          <span>
-            engineered by <strong className="text-text-primary">the 0utspoken</strong>
-          </span>
+          <a
+            href={contactUrl}
+            className="hover:text-text-primary transition-colors"
+            title="Contact & Author Profile"
+          >
+            engineered by{' '}
+            <strong className="text-text-primary underline decoration-accent-primary/50 underline-offset-2">
+              the 0utspoken
+            </strong>
+          </a>
         </div>
       </div>
 
@@ -99,7 +107,7 @@ export function Header({ currentLevel, onHomeClick }: HeaderProps) {
               rel="noopener noreferrer"
               className="text-text-secondary hover:text-text-primary transition-colors text-xs font-mono px-2.5 py-1.5 rounded-lg border border-border-color bg-bg-primary"
             >
-              GitHub &nearr;
+              GitHub ↗
             </a>
             <button
               onClick={() => setShowHelp(true)}
