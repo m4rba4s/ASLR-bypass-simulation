@@ -23,6 +23,32 @@ export function Header({ currentLevel, onHomeClick }: HeaderProps) {
 
   return (
     <>
+      <div className="bg-[#070b13] border-b border-border-color/80 text-[11px] font-mono text-text-secondary">
+        <div className="max-w-7xl mx-auto px-4 py-1.5 flex items-center justify-between gap-2 flex-wrap">
+          <span>LOW-LEVEL-LABS.ORG</span>
+          <nav className="flex items-center gap-1.5 flex-wrap" aria-label="Low-Level Labs Suite">
+            <a
+              href={portalUrl}
+              className="px-2.5 py-0.5 rounded-full border border-transparent hover:border-border-color hover:text-text-primary transition-colors"
+            >
+              ScopeScan Engine
+            </a>
+            <span className="px-2.5 py-0.5 rounded-full border border-accent-primary/50 bg-accent-primary/15 text-text-primary font-bold">
+              &bull; ASLR Lab
+            </span>
+            <a
+              href={kaslrUrl}
+              className="px-2.5 py-0.5 rounded-full border border-transparent hover:border-border-color hover:text-text-primary transition-colors"
+            >
+              KASLR Lab
+            </a>
+          </nav>
+          <span>
+            engineered by <strong className="text-text-primary">the 0utspoken</strong>
+          </span>
+        </div>
+      </div>
+
       <header className="bg-bg-secondary/95 backdrop-blur border-b border-border-color">
         <div className="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between gap-3 flex-wrap">
           {/* Logo and title */}
@@ -68,22 +94,10 @@ export function Header({ currentLevel, onHomeClick }: HeaderProps) {
           {/* Suite navigation Links */}
           <div className="flex items-center gap-2 sm:gap-3 flex-wrap">
             <a
-              href={portalUrl}
-              className="text-xs font-mono px-2.5 py-1.5 rounded-lg border border-border-color bg-bg-primary text-text-secondary hover:text-text-primary hover:border-accent-primary transition-colors"
-            >
-              &larr; Portal
-            </a>
-            <a
-              href={kaslrUrl}
-              className="text-xs font-mono px-2.5 py-1.5 rounded-lg border border-border-color bg-bg-primary text-text-secondary hover:text-text-primary hover:border-accent-warning transition-colors"
-            >
-              KASLR Lab
-            </a>
-            <a
               href="https://github.com/m4rba4s/ASLR-bypass-simulation"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-text-secondary hover:text-text-primary transition-colors text-xs font-mono px-2 py-1"
+              className="text-text-secondary hover:text-text-primary transition-colors text-xs font-mono px-2.5 py-1.5 rounded-lg border border-border-color bg-bg-primary"
             >
               GitHub &nearr;
             </a>
