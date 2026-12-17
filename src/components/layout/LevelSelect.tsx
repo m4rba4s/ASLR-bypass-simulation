@@ -9,6 +9,8 @@ interface LevelSelectProps {
 
 export function LevelSelect({ levelStatuses, onSelectLevel }: LevelSelectProps) {
   const levels = Object.values(LEVEL_CONFIGS);
+  const completedCount = levels.filter((lvl) => levelStatuses[lvl.id] === 'completed').length;
+  const completionPct = Math.round((completedCount / levels.length) * 100);
 
   const getStatusIcon = (status: LevelStatus) => {
     switch (status) {
@@ -81,25 +83,28 @@ export function LevelSelect({ levelStatuses, onSelectLevel }: LevelSelectProps) 
   return (
     <div className="min-h-screen bg-bg-primary">
       {/* Hero section */}
-      <div className="bg-gradient-to-b from-bg-secondary to-bg-primary py-16 px-4">
+      <div className="bg-gradient-to-b from-bg-secondary via-bg-secondary/60 to-bg-primary border-b border-border-color/60 py-14 px-4">
         <div className="max-w-4xl mx-auto text-center">
-          <h1 className="text-4xl font-bold text-text-primary font-mono mb-4">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-accent-primary/30 bg-accent-primary/10 text-accent-primary font-mono text-xs mb-4">
+            USERLAND MEMORY EXPLOITATION LAB &bull; {completedCount}/{levels.length} CLEARED
+          </div>
+          <h1 className="text-3xl sm:text-4xl font-bold text-text-primary font-mono mb-4">
             ASLR Bypass Simulator
           </h1>
-          <p className="text-text-secondary text-lg max-w-2xl mx-auto">
+          <p className="text-text-secondary text-base sm:text-lg max-w-2xl mx-auto">
             Learn memory exploitation techniques through interactive challenges.
             Master format string attacks, partial overwrites, heap spraying, and ROP chains
             in a safe, simulated environment.
           </p>
-          <div className="mt-8 flex justify-center gap-4">
+          <div className="mt-7 flex justify-center gap-3 flex-wrap">
             <div className="px-4 py-2 bg-accent-success/10 border border-accent-success/30 rounded-lg">
-              <span className="text-accent-success text-sm">100% Client-Side</span>
+              <span className="text-accent-success text-xs sm:text-sm font-mono">100% Client-Side</span>
             </div>
             <div className="px-4 py-2 bg-accent-primary/10 border border-accent-primary/30 rounded-lg">
-              <span className="text-accent-primary text-sm">No Real Exploits</span>
+              <span className="text-accent-primary text-xs sm:text-sm font-mono">BigInt Address Space</span>
             </div>
             <div className="px-4 py-2 bg-accent-warning/10 border border-accent-warning/30 rounded-lg">
-              <span className="text-accent-warning text-sm">Educational Only</span>
+              <span className="text-accent-warning text-xs sm:text-sm font-mono">Strict CSP Sandbox</span>
             </div>
           </div>
         </div>
@@ -120,8 +125,9 @@ export function LevelSelect({ levelStatuses, onSelectLevel }: LevelSelectProps) 
               <Card
                 key={level.id}
                 className={`
-                  transition-all duration-200
-                  ${isPlayable ? 'hover:border-accent-primary cursor-pointer' : 'opacity-60'}
+                  transition-all duration-200 border-t-2
+                  ${status === 'completed' ? 'border-t-accent-success' : isPlayable ? 'border-t-accent-primary/70' : 'border-t-border-color'}
+                  ${isPlayable ? 'hover:border-accent-primary hover:shadow-lg hover:shadow-accent-primary/10 cursor-pointer' : 'opacity-60'}
                 `}
                 padding="none"
               >
@@ -183,8 +189,19 @@ export function LevelSelect({ levelStatuses, onSelectLevel }: LevelSelectProps) 
         </div>
 
         {/* Progress summary */}
-        <div className="mt-12 p-6 bg-bg-card border border-border-color rounded-xl">
-          <h3 className="text-lg font-bold text-text-primary mb-4">Your Progress</h3>
+        <div className="mt-12 p-6 bg-bg-card border border-border-color border-t-2 border-t-accent-primary/60 rounded-xl">
+          <div className="flex items-center justify-between gap-3 flex-wrap mb-3">
+            <h3 className="text-lg font-bold text-text-primary font-mono">Your Progress</h3>
+            <span className="text-xs font-mono text-accent-primary px-2.5 py-1 rounded-full bg-accent-primary/10 border border-accent-primary/30">
+              {completedCount} / {levels.length} levels completed ({completionPct}%)
+            </span>
+          </div>
+          <div className="w-full h-2 rounded-full bg-bg-secondary overflow-hidden mb-5 border border-border-color/60">
+            <div
+              className="h-full bg-gradient-to-r from-accent-primary to-accent-success transition-all duration-300"
+              style={{ width: `${completionPct}%` }}
+            />
+          </div>
           <div className="grid grid-cols-5 gap-4">
             {levels.map((level) => {
               const status = levelStatuses[level.id];

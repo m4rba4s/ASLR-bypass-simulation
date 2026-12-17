@@ -2,29 +2,74 @@ import { useState, useCallback, useEffect } from 'react';
 import type { LevelId, LevelStatus, GameState } from '@/types';
 
 const STORAGE_KEY = 'aslr-simulator-progress';
+const VALID_LEVEL_IDS: readonly LevelId[] = [1, 2, 3, 4, 5];
+const VALID_STATUSES: readonly LevelStatus[] = ['locked', 'available', 'in_progress', 'completed'];
 
-const DEFAULT_STATE: GameState = {
-  currentLevel: 1,
-  levels: {
-    1: { id: 1, status: 'available', attempts: 0, hintsUsed: 0 },
-    2: { id: 2, status: 'locked', attempts: 0, hintsUsed: 0 },
-    3: { id: 3, status: 'locked', attempts: 0, hintsUsed: 0 },
-    4: { id: 4, status: 'locked', attempts: 0, hintsUsed: 0 },
-    5: { id: 5, status: 'locked', attempts: 0, hintsUsed: 0 },
-  },
-  totalScore: 0,
-};
+function createDefaultState(): GameState {
+  return {
+    currentLevel: 1,
+    levels: {
+      1: { id: 1, status: 'available', attempts: 0, hintsUsed: 0 },
+      2: { id: 2, status: 'locked', attempts: 0, hintsUsed: 0 },
+      3: { id: 3, status: 'locked', attempts: 0, hintsUsed: 0 },
+      4: { id: 4, status: 'locked', attempts: 0, hintsUsed: 0 },
+      5: { id: 5, status: 'locked', attempts: 0, hintsUsed: 0 },
+    },
+    totalScore: 0,
+  };
+}
+
+function isPlainRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === 'object' && value !== null && !Array.isArray(value);
+}
+
+function safeNonNegInt(value: unknown): number {
+  return typeof value === 'number' && Number.isFinite(value) && value >= 0 ? Math.floor(value) : 0;
+}
 
 function loadProgress(): GameState {
+  const fallback = createDefaultState();
   try {
     const saved = localStorage.getItem(STORAGE_KEY);
-    if (saved) {
-      return JSON.parse(saved) as GameState;
+    if (!saved) return fallback;
+    const parsed: unknown = JSON.parse(saved);
+    if (!isPlainRecord(parsed)) return fallback;
+
+    const rawLevels = isPlainRecord(parsed.levels) ? parsed.levels : {};
+    const sanitizedLevels = createDefaultState().levels;
+
+    for (const id of VALID_LEVEL_IDS) {
+      const entry = rawLevels[String(id)];
+      if (!isPlainRecord(entry)) continue;
+      const status = typeof entry.status === 'string' && (VALID_STATUSES as readonly string[]).includes(entry.status)
+        ? (entry.status as LevelStatus)
+        : sanitizedLevels[id].status;
+      sanitizedLevels[id] = {
+        id,
+        status: id === 1 && status === 'locked' ? 'available' : status,
+        attempts: safeNonNegInt(entry.attempts),
+        hintsUsed: safeNonNegInt(entry.hintsUsed),
+        ...(typeof entry.completedAt === 'number' && Number.isFinite(entry.completedAt) && entry.completedAt > 0
+          ? { completedAt: Math.floor(entry.completedAt) }
+          : {}),
+      };
     }
+
+    const rawCurr = parsed.currentLevel;
+    const currentLevel: LevelId =
+      typeof rawCurr === 'number' && (VALID_LEVEL_IDS as readonly number[]).includes(rawCurr)
+        ? (rawCurr as LevelId)
+        : 1;
+
+    return {
+      currentLevel,
+      levels: sanitizedLevels,
+      totalScore: safeNonNegInt(parsed.totalScore),
+    };
   } catch (e) {
     console.error('Failed to load progress:', e);
   }
-  return DEFAULT_STATE;
+  return fallback;
 }
 
 function saveProgress(state: GameState): void {
@@ -54,28 +99,30 @@ export function useProgress() {
     };
   }, [gameState]);
 
-  // Complete a level
+  // Complete a level without mutating previous nested objects
   const completeLevel = useCallback((levelId: LevelId) => {
     setGameState((prev) => {
-      const newState = { ...prev };
-
-      // Mark current level as completed
-      newState.levels[levelId] = {
-        ...prev.levels[levelId],
-        status: 'completed',
-        completedAt: Date.now(),
+      const updatedLevels: Record<LevelId, GameState['levels'][LevelId]> = {
+        ...prev.levels,
+        [levelId]: {
+          ...prev.levels[levelId],
+          status: 'completed',
+          completedAt: Date.now(),
+        },
       };
 
-      // Unlock next level
       const nextLevelId = (levelId + 1) as LevelId;
-      if (nextLevelId <= 5 && newState.levels[nextLevelId].status === 'locked') {
-        newState.levels[nextLevelId] = {
-          ...prev.levels[nextLevelId],
+      if (nextLevelId <= 5 && updatedLevels[nextLevelId].status === 'locked') {
+        updatedLevels[nextLevelId] = {
+          ...updatedLevels[nextLevelId],
           status: 'available',
         };
       }
 
-      return newState;
+      return {
+        ...prev,
+        levels: updatedLevels,
+      };
     });
   }, []);
 
@@ -96,7 +143,7 @@ export function useProgress() {
 
   // Reset all progress
   const resetProgress = useCallback(() => {
-    setGameState(DEFAULT_STATE);
+    setGameState(createDefaultState());
   }, []);
 
   // Increment attempt count

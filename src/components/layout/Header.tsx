@@ -8,6 +8,9 @@ interface HeaderProps {
 
 export function Header({ currentLevel, onHomeClick }: HeaderProps) {
   const [showHelp, setShowHelp] = useState(false);
+  const isSuite = import.meta.env.BASE_URL.startsWith('/labs/');
+  const portalUrl = isSuite ? '/' : 'https://low-level-labs.org/';
+  const kaslrUrl = isSuite ? '/labs/kaslr/' : 'https://low-level-labs.org/labs/kaslr/';
 
   useEffect(() => {
     if (!showHelp) return;
@@ -20,14 +23,14 @@ export function Header({ currentLevel, onHomeClick }: HeaderProps) {
 
   return (
     <>
-      <header className="bg-bg-secondary border-b border-border-color">
+      <header className="bg-bg-secondary/95 backdrop-blur border-b border-border-color">
         <div className="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between gap-3 flex-wrap">
           {/* Logo and title */}
           <button
             onClick={onHomeClick}
-            className="flex items-center gap-3 hover:opacity-80 transition-opacity text-left"
+            className="flex items-center gap-3 hover:opacity-85 transition-opacity text-left"
           >
-            <div className="w-8 h-8 rounded-lg bg-accent-primary/20 flex items-center justify-center shrink-0">
+            <div className="w-9 h-9 rounded-lg bg-accent-primary/15 border border-accent-primary/40 flex items-center justify-center shrink-0">
               <svg
                 xmlns="http://www.w3.org/2000/svg"
                 viewBox="0 0 24 24"
@@ -47,7 +50,7 @@ export function Header({ currentLevel, onHomeClick }: HeaderProps) {
                 ASLR Bypass Simulator
               </h1>
               <p className="text-xs text-text-secondary">
-                Learn memory exploitation safely &bull; by the 0utspoken
+                Userland Memory Exploitation Lab &bull; by the 0utspoken
               </p>
             </div>
           </button>
@@ -55,26 +58,32 @@ export function Header({ currentLevel, onHomeClick }: HeaderProps) {
           {/* Current level indicator */}
           {currentLevel && (
             <div className="flex items-center gap-2">
-              <span className="text-text-secondary text-sm">Level</span>
-              <span className="bg-accent-primary/20 text-accent-primary px-3 py-1 rounded-lg font-mono font-medium text-sm">
+              <span className="text-text-secondary text-xs font-mono uppercase tracking-wider">Level</span>
+              <span className="bg-accent-primary/20 border border-accent-primary/40 text-accent-primary px-3 py-1 rounded-lg font-mono font-bold text-xs sm:text-sm">
                 {currentLevel}/5
               </span>
             </div>
           )}
 
-          {/* Links */}
-          <div className="flex items-center gap-3 sm:gap-4 flex-wrap">
+          {/* Suite navigation Links */}
+          <div className="flex items-center gap-2 sm:gap-3 flex-wrap">
             <a
-              href="https://low-level-labs.org/"
+              href={portalUrl}
               className="text-xs font-mono px-2.5 py-1.5 rounded-lg border border-border-color bg-bg-primary text-text-secondary hover:text-text-primary hover:border-accent-primary transition-colors"
             >
-              &larr; low-level-labs.org
+              &larr; Portal
+            </a>
+            <a
+              href={kaslrUrl}
+              className="text-xs font-mono px-2.5 py-1.5 rounded-lg border border-border-color bg-bg-primary text-text-secondary hover:text-text-primary hover:border-accent-warning transition-colors"
+            >
+              KASLR Lab
             </a>
             <a
               href="https://github.com/m4rba4s/ASLR-bypass-simulation"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-text-secondary hover:text-text-primary transition-colors text-xs sm:text-sm font-mono"
+              className="text-text-secondary hover:text-text-primary transition-colors text-xs font-mono px-2 py-1"
             >
               GitHub &nearr;
             </a>
