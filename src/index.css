@@ -4,7 +4,7 @@
 
 /* Base styles */
 :root {
-  font-family: 'JetBrains Mono', 'Fira Code', Monaco, Consolas, monospace;
+  font-family: ui-monospace, 'SFMono-Regular', 'JetBrains Mono', 'Fira Code', Monaco, Consolas, monospace;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -14,6 +14,7 @@
 body {
   @apply bg-bg-primary text-text-primary;
   min-height: 100vh;
+  overflow-x: hidden;
 }
 
 /* Custom scrollbar */

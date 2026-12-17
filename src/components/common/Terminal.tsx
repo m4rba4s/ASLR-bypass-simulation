@@ -151,24 +151,9 @@ export function Terminal({
             autoComplete="off"
             spellCheck={false}
           />
-          <span className="animate-blink text-accent-primary">_</span>
+            <span className="animate-blink text-accent-primary">_</span>
         </div>
       </div>
     </div>
   );
-}
-
-/**
- * Helper to create terminal lines
- */
-export function createTerminalLine(
-  type: TerminalLine['type'],
-  content: string
-): TerminalLine {
-  return {
-    id: `${Date.now()}-${Math.random().toString(36).substr(2, 9)}`,
-    type,
-    content,
-    timestamp: Date.now(),
-  };
 }

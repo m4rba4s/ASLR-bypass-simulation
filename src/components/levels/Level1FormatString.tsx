@@ -7,7 +7,6 @@ import { StackSimulator } from '@/simulation/memory';
 import { parseFormatString, analyzeLeaks } from '@/simulation/formatString';
 import { validateLevel1 } from '@/simulation/validation';
 import { ASLR_PRESETS, LEVEL_CONFIGS, LIBC_OFFSETS } from '@/data/levels';
-import { formatAddress } from '@/utils/address';
 
 interface Level1FormatStringProps {
   onComplete: (levelId: LevelId) => void;
@@ -189,7 +188,7 @@ export function Level1FormatString({ onComplete, onBack }: Level1FormatStringPro
           <Card title="Objective" padding="md">
             <p className="text-text-primary mb-4">{config.objective}</p>
 
-            {leakedLibcAddr && (
+            {leakedLibcAddr !== null && (
               <div className="p-3 bg-bg-secondary rounded-lg mb-4">
                 <div className="text-text-secondary text-sm mb-1">Leaked libc address:</div>
                 <AddressDisplay
@@ -205,7 +204,7 @@ export function Level1FormatString({ onComplete, onBack }: Level1FormatStringPro
             )}
 
             {/* Answer input */}
-            {leakedLibcAddr && !isComplete && (
+            {leakedLibcAddr !== null && !isComplete && (
               <div className="space-y-3">
                 <div className="text-text-secondary text-sm">
                   Calculate libc base address (leaked_addr - offset):

@@ -1,3 +1,4 @@
+import { useState, useEffect } from 'react';
 import type { LevelId } from '@/types';
 
 interface HeaderProps {
@@ -6,77 +7,145 @@ interface HeaderProps {
 }
 
 export function Header({ currentLevel, onHomeClick }: HeaderProps) {
+  const [showHelp, setShowHelp] = useState(false);
+
+  useEffect(() => {
+    if (!showHelp) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setShowHelp(false);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [showHelp]);
+
   return (
-    <header className="bg-bg-secondary border-b border-border-color">
-      <div className="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between">
-        {/* Logo and title */}
-        <button
-          onClick={onHomeClick}
-          className="flex items-center gap-3 hover:opacity-80 transition-opacity"
-        >
-          <div className="w-8 h-8 rounded-lg bg-accent-primary/20 flex items-center justify-center">
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              className="w-5 h-5 text-accent-primary"
-            >
-              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-              <path d="M9 12l2 2 4-4" className="text-accent-success" />
-            </svg>
-          </div>
-          <div>
-            <h1 className="font-mono font-bold text-text-primary">ASLR Bypass Simulator</h1>
-            <p className="text-xs text-text-secondary">Learn memory exploitation safely</p>
-          </div>
-        </button>
-
-        {/* Current level indicator */}
-        {currentLevel && (
-          <div className="flex items-center gap-2">
-            <span className="text-text-secondary text-sm">Level</span>
-            <span className="bg-accent-primary/20 text-accent-primary px-3 py-1 rounded-lg font-mono font-medium">
-              {currentLevel}/5
-            </span>
-          </div>
-        )}
-
-        {/* Links */}
-        <div className="flex items-center gap-4">
-          <a
-            href="https://github.com"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-text-secondary hover:text-text-primary transition-colors text-sm"
-          >
-            GitHub
-          </a>
+    <>
+      <header className="bg-bg-secondary border-b border-border-color">
+        <div className="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between gap-3 flex-wrap">
+          {/* Logo and title */}
           <button
-            onClick={() => {}}
-            className="text-text-secondary hover:text-text-primary transition-colors"
-            title="Help"
+            onClick={onHomeClick}
+            className="flex items-center gap-3 hover:opacity-80 transition-opacity text-left"
           >
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              className="w-5 h-5"
-            >
-              <circle cx="12" cy="12" r="10" />
-              <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
-              <path d="M12 17h.01" />
-            </svg>
+            <div className="w-8 h-8 rounded-lg bg-accent-primary/20 flex items-center justify-center shrink-0">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                className="w-5 h-5 text-accent-primary"
+              >
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                <path d="M9 12l2 2 4-4" className="text-accent-success" />
+              </svg>
+            </div>
+            <div>
+              <h1 className="font-mono font-bold text-text-primary text-sm sm:text-base">
+                ASLR Bypass Simulator
+              </h1>
+              <p className="text-xs text-text-secondary">
+                Learn memory exploitation safely &bull; by the 0utspoken
+              </p>
+            </div>
           </button>
+
+          {/* Current level indicator */}
+          {currentLevel && (
+            <div className="flex items-center gap-2">
+              <span className="text-text-secondary text-sm">Level</span>
+              <span className="bg-accent-primary/20 text-accent-primary px-3 py-1 rounded-lg font-mono font-medium text-sm">
+                {currentLevel}/5
+              </span>
+            </div>
+          )}
+
+          {/* Links */}
+          <div className="flex items-center gap-3 sm:gap-4 flex-wrap">
+            <a
+              href="https://low-level-labs.org/"
+              className="text-xs font-mono px-2.5 py-1.5 rounded-lg border border-border-color bg-bg-primary text-text-secondary hover:text-text-primary hover:border-accent-primary transition-colors"
+            >
+              &larr; low-level-labs.org
+            </a>
+            <a
+              href="https://github.com/m4rba4s/ASLR-bypass-simulation"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-text-secondary hover:text-text-primary transition-colors text-xs sm:text-sm font-mono"
+            >
+              GitHub &nearr;
+            </a>
+            <button
+              onClick={() => setShowHelp(true)}
+              className="text-text-secondary hover:text-text-primary transition-colors p-1 rounded"
+              title="How to Play"
+              aria-label="Open help guide"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                className="w-5 h-5"
+              >
+                <circle cx="12" cy="12" r="10" />
+                <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+                <path d="M12 17h.01" />
+              </svg>
+            </button>
+          </div>
         </div>
-      </div>
-    </header>
+      </header>
+
+      {showHelp && (
+        <div
+          className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4"
+          onClick={() => setShowHelp(false)}
+        >
+          <div
+            className="bg-bg-secondary border border-border-color rounded-xl max-w-lg w-full p-5 shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between border-b border-border-color pb-3 mb-3">
+              <h2 className="font-mono font-bold text-text-primary">
+                ASLR Bypass Lab &mdash; Field Guide
+              </h2>
+              <button
+                onClick={() => setShowHelp(false)}
+                className="text-xs font-mono px-2 py-1 rounded border border-border-color text-text-secondary hover:text-text-primary"
+              >
+                Esc
+              </button>
+            </div>
+            <div className="space-y-2.5 text-sm text-text-secondary">
+              <p>
+                This simulator runs 100% locally in your browser using BigInt virtual address spaces &mdash; no network requests or real binary execution occur.
+              </p>
+              <ul className="list-disc pl-5 space-y-1 text-xs font-mono">
+                <li><strong>Level 1:</strong> Leak libc pointers via printf format strings (<code>%p</code>, <code>%n$p</code>).</li>
+                <li><strong>Level 2:</strong> Partial overwrite of low 12 page-aligned bits (unaffected by ASLR).</li>
+                <li><strong>Level 3:</strong> Quantify 32-bit vs 64-bit ASLR entropy brute-force feasibility.</li>
+                <li><strong>Level 4:</strong> Calculate Heap Spray NOP-sled coverage probability.</li>
+                <li><strong>Level 5:</strong> Read GOT, derive <code>libc_base</code>, and chain ROP gadgets.</li>
+              </ul>
+            </div>
+            <div className="mt-4 flex justify-end">
+              <button
+                onClick={() => setShowHelp(false)}
+                className="px-3 py-1.5 rounded-lg bg-accent-primary text-white text-xs font-mono font-semibold"
+              >
+                Got it
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+    </>
   );
 }

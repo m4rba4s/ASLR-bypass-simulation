@@ -3,7 +3,7 @@
  * Simulates stack, heap, and other memory structures
  */
 
-import type { StackEntry, MemoryRegion, HeapBlock } from '@/types';
+import type { StackEntry, HeapBlock } from '@/types';
 import { ASLRSimulator } from './aslr';
 import { LIBC_OFFSETS } from '@/data/levels';
 

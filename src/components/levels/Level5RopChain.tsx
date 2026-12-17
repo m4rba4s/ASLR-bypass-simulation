@@ -24,7 +24,6 @@ export function Level5RopChain({ onComplete, onBack }: Level5RopChainProps) {
   // State
   const [stage, setStage] = useState<Stage>('leak');
   const [leakedAddress, setLeakedAddress] = useState<bigint | null>(null);
-  const [calculatedBase, setCalculatedBase] = useState<bigint | null>(null);
   const [ropBuilder, setRopBuilder] = useState<ROPChainBuilder | null>(null);
   const [ropInput, setRopInput] = useState('');
   const [terminalLines, setTerminalLines] = useState<TerminalLine[]>([
@@ -73,7 +72,6 @@ export function Level5RopChain({ onComplete, onBack }: Level5RopChainProps) {
       const isCorrect = inputBase === actualLibcBase;
 
       if (isCorrect) {
-        setCalculatedBase(inputBase);
         const builder = new ROPChainBuilder(inputBase);
         setRopBuilder(builder);
 
@@ -84,7 +82,7 @@ export function Level5RopChain({ onComplete, onBack }: Level5RopChainProps) {
           createTerminalLine('info', ''),
           createTerminalLine('info', 'Stage 3: Build ROP chain to call system("/bin/sh")'),
           createTerminalLine('info', 'Available gadgets:'),
-          ...Object.entries(LIBC_GADGETS).map(([name, info]) =>
+          ...Object.entries(LIBC_GADGETS).map(([_name, info]) =>
             createTerminalLine('info', `  ${info.instructions} @ base + 0x${info.offset.toString(16)}`)
           ),
           createTerminalLine('info', `  system() @ base + 0x${LIBC_OFFSETS.system.toString(16)}`),
@@ -172,7 +170,6 @@ export function Level5RopChain({ onComplete, onBack }: Level5RopChainProps) {
     got.reset();
     setStage('leak');
     setLeakedAddress(null);
-    setCalculatedBase(null);
     setRopBuilder(null);
     setRopInput('');
     setBaseInput('');

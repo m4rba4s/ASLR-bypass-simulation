@@ -15,25 +15,24 @@ export function sanitizeInput(input: string): string {
     return '';
   }
 
-  return input
-    .slice(0, MAX_INPUT_LENGTH)
-    .replace(/[<>]/g, '') // Remove HTML angle brackets
-    .replace(/[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]/g, ''); // Remove control characters except \t, \n, \r
+  let cleaned = '';
+  for (const ch of input.slice(0, MAX_INPUT_LENGTH)) {
+    const code = ch.charCodeAt(0);
+    // Drop '<', '>', DEL, and C0 control chars except \t (9), \n (10), \r (13)
+    if (ch === '<' || ch === '>' || code === 127 || (code < 32 && code !== 9 && code !== 10 && code !== 13)) {
+      continue;
+    }
+    cleaned += ch;
+  }
+  return cleaned;
 }
 
 /**
  * Sanitize format string input
- * Only allows known safe format specifiers
+ * Replaces %n with safe placeholder after general input sanitization
  */
 export function sanitizeFormatString(input: string): string {
   const sanitized = sanitizeInput(input);
-
-  // Parse and validate format specifiers
-  // Only allow: %p, %x, %X, %d, %i, %u, %s, %c, %%
-  // With optional width/position specifiers
-  const allowedPattern = /%(?:\d+\$)?[-+ #0]*(?:\d+)?(?:\.(?:\d+|\*))?[pxXdiuscl%hn]/g;
-
-  // Replace dangerous %n with safe placeholder
   return sanitized.replace(/%n/g, '[%n blocked]');
 }
 

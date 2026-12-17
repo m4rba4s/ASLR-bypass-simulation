@@ -1,14 +1,23 @@
-import { useState, useCallback } from 'react';
+import { lazy, Suspense, useState, useCallback } from 'react';
 import type { LevelId } from '@/types';
 import { useProgress } from '@/hooks';
 import { GameLayout, LevelSelect } from '@/components/layout';
-import {
-  Level1FormatString,
-  Level2PartialOverwrite,
-  Level3BruteForce,
-  Level4HeapSpray,
-  Level5RopChain,
-} from '@/components/levels';
+
+const Level1FormatString = lazy(() =>
+  import('@/components/levels/Level1FormatString').then((m) => ({ default: m.Level1FormatString }))
+);
+const Level2PartialOverwrite = lazy(() =>
+  import('@/components/levels/Level2PartialOverwrite').then((m) => ({ default: m.Level2PartialOverwrite }))
+);
+const Level3BruteForce = lazy(() =>
+  import('@/components/levels/Level3BruteForce').then((m) => ({ default: m.Level3BruteForce }))
+);
+const Level4HeapSpray = lazy(() =>
+  import('@/components/levels/Level4HeapSpray').then((m) => ({ default: m.Level4HeapSpray }))
+);
+const Level5RopChain = lazy(() =>
+  import('@/components/levels/Level5RopChain').then((m) => ({ default: m.Level5RopChain }))
+);
 
 type View = 'menu' | 'level';
 
@@ -85,7 +94,15 @@ function App() {
           onSelectLevel={handleSelectLevel}
         />
       ) : (
-        renderLevel()
+        <Suspense
+          fallback={
+            <div className="p-8 text-center font-mono text-sm text-text-secondary">
+              Loading simulation module...
+            </div>
+          }
+        >
+          {renderLevel()}
+        </Suspense>
       )}
     </GameLayout>
   );

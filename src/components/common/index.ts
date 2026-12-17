@@ -1,6 +1,7 @@
 export { Button } from './Button';
 export { Card, CardHeader, CardContent, CardFooter } from './Card';
-export { Terminal, createTerminalLine } from './Terminal';
+export { Terminal } from './Terminal';
+export { createTerminalLine } from './terminalUtils';
 export {
   AddressDisplay,
   AddressRangeDisplay,
