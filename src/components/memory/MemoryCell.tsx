@@ -27,7 +27,7 @@ export function MemoryCell({
   return (
     <div
       className={`
-        flex items-center gap-3 p-2 rounded-lg font-mono text-sm
+        flex flex-wrap sm:flex-nowrap items-center gap-x-3 gap-y-1 p-2 rounded-lg font-mono text-xs sm:text-sm
         border transition-all duration-200
         ${isHighlighted
           ? 'border-accent-primary bg-accent-primary/10'
@@ -40,13 +40,13 @@ export function MemoryCell({
       style={isHighlighted ? { borderColor: regionColor } : undefined}
     >
       {/* Address column */}
-      <span className="text-text-secondary w-28 shrink-0">
+      <span className="text-text-secondary whitespace-nowrap tabular-nums shrink-0">
         0x{address.toString(16).padStart(12, '0')}
       </span>
 
       {/* Value column */}
       <span
-        className="w-28 shrink-0"
+        className="whitespace-nowrap tabular-nums shrink-0"
         style={{ color: regionColor }}
       >
         {isHidden ? (
@@ -58,7 +58,7 @@ export function MemoryCell({
 
       {/* Label column */}
       {label && (
-        <span className="text-text-secondary text-xs truncate">
+        <span className="text-text-secondary text-xs min-w-0 break-words sm:truncate">
           {label}
         </span>
       )}
@@ -66,7 +66,7 @@ export function MemoryCell({
       {/* Region indicator */}
       {region && !isHidden && (
         <span
-          className="ml-auto text-xs px-2 py-0.5 rounded"
+          className="ml-auto shrink-0 text-xs px-2 py-0.5 rounded"
           style={{
             backgroundColor: `${regionColor}20`,
             color: regionColor,

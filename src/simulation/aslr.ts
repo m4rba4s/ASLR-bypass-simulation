@@ -61,8 +61,9 @@ export class ASLRSimulator {
   private randomize64Bit(): void {
     // Typical 64-bit Linux memory layout (high to low)
 
-    // Stack: near top of user space
-    const stackBase = 0x7fffe0000000n - generatePageAlignedOffset(this.config.stackEntropy);
+    // Stack: top of 64-bit Linux user space (0x7ffc... - 0x7fff..., clamped to 22 bits of page-aligned entropy)
+    const stackEntropy = Math.min(this.config.stackEntropy, 22);
+    const stackBase = 0x7fffffff0000n - generatePageAlignedOffset(stackEntropy);
     this.bases.set('stack', stackBase);
     this.segments.push({
       name: '[stack]',
@@ -70,7 +71,7 @@ export class ASLRSimulator {
       baseAddress: stackBase,
       size: 0x800000n, // 8MB
       permissions: 'rw-',
-      isRandomized: this.config.stackEntropy > 0,
+      isRandomized: stackEntropy > 0,
     });
 
     // libc: in shared library region

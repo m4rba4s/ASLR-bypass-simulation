@@ -124,7 +124,7 @@ export function Terminal({
         style={{ scrollBehavior: 'smooth' }}
       >
         {displayedLines.map((line) => (
-          <div key={line.id} className={`${lineTypeClasses[line.type]} break-all`}>
+          <div key={line.id} className={`${lineTypeClasses[line.type]} break-words`}>
             {line.type === 'input' && (
               <span className="text-accent-success mr-2">{prompt}</span>
             )}

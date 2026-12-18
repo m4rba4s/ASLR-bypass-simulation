@@ -59,9 +59,18 @@ export class StackSimulator {
       isHidden: true,
     });
 
-    // Saved RBP - index 3
+    // Stack cookie (canary) sits between local buffers and saved_rbp / ret_addr - index 3 (+0x18)
     this.entries.push({
       address: stackBase + 24n,
+      value: BigInt(Math.floor(Math.random() * 2 ** 48)) << 8n, // Canary ends with \x00
+      label: 'stack_canary',
+      isPointer: false,
+      isHidden: true,
+    });
+
+    // Saved RBP - index 4 (+0x20)
+    this.entries.push({
+      address: stackBase + 32n,
       value: stackBase + 0x200n,
       label: 'saved_rbp',
       isPointer: true,
@@ -69,9 +78,9 @@ export class StackSimulator {
       isHidden: true,
     });
 
-    // Return address to binary - index 4
+    // Return address to binary - index 5 (+0x28)
     this.entries.push({
-      address: stackBase + 32n,
+      address: stackBase + 40n,
       value: binaryBase + 0x1234n,
       label: 'ret_addr (binary)',
       isPointer: true,
@@ -79,9 +88,9 @@ export class StackSimulator {
       isHidden: true,
     });
 
-    // Pointer into libc (__libc_start_main) - index 5
+    // Pointer into libc (__libc_start_main) - index 6 (+0x30)
     this.entries.push({
-      address: stackBase + 40n,
+      address: stackBase + 48n,
       value: libcBase + 0x24083n, // Typical __libc_start_main offset
       label: '__libc_start_main+243',
       isPointer: true,
@@ -89,22 +98,13 @@ export class StackSimulator {
       isHidden: true,
     });
 
-    // Another libc pointer - index 6
+    // Another libc pointer - index 7 (+0x38)
     this.entries.push({
-      address: stackBase + 48n,
+      address: stackBase + 56n,
       value: libcBase + LIBC_OFFSETS.puts,
       label: 'puts@libc',
       isPointer: true,
       pointsTo: 'libc',
-      isHidden: true,
-    });
-
-    // Stack cookie (canary) - index 7
-    this.entries.push({
-      address: stackBase + 56n,
-      value: BigInt(Math.floor(Math.random() * 2 ** 48)) << 8n, // Canary ends with \x00
-      label: 'stack_canary',
-      isPointer: false,
       isHidden: true,
     });
 

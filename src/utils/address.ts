@@ -97,10 +97,10 @@ export function getRegionName(region: MemoryRegion): string {
  */
 export function identifyRegion(address: bigint): MemoryRegion | null {
   // These are typical 64-bit Linux address ranges (simplified)
-  if (address >= 0x7ffe00000000n && address < 0x800000000000n) {
+  if (address >= 0x7ffc00000000n && address < 0x800000000000n) {
     return 'stack';
   }
-  if (address >= 0x7f0000000000n && address < 0x7ffe00000000n) {
+  if (address >= 0x7f0000000000n && address < 0x7ffc00000000n) {
     return 'libc';
   }
   if (address >= 0x555500000000n && address < 0x600000000000n) {

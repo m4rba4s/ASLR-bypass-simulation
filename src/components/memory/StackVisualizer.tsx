@@ -67,7 +67,7 @@ export function StackVisualizer({
       )}
 
       {/* Stack entries */}
-      <div className="p-2 space-y-1 max-h-96 overflow-y-auto">
+      <div className="p-2 space-y-1 max-h-96 overflow-y-auto overflow-x-auto">
         {entries.map((entry, index) => (
           <div key={index} className="flex items-center gap-2">
             {/* Index indicator */}
