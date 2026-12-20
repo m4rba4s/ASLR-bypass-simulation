@@ -11,6 +11,7 @@ export function Header({ currentLevel, onHomeClick }: HeaderProps) {
   const isSuite = import.meta.env.BASE_URL.startsWith('/labs/');
   const portalUrl = isSuite ? '/' : 'https://low-level-labs.org/';
   const kaslrUrl = isSuite ? '/labs/kaslr/' : 'https://low-level-labs.org/labs/kaslr/';
+  const ebpfUrl = isSuite ? '/#ebpf' : 'https://low-level-labs.org/#ebpf';
   const contactUrl = `${portalUrl}#contact`;
 
   useEffect(() => {
@@ -47,6 +48,12 @@ export function Header({ currentLevel, onHomeClick }: HeaderProps) {
               className="px-2.5 py-0.5 rounded-full border border-transparent hover:border-border-color hover:text-text-primary transition-colors"
             >
               KASLR Lab
+            </a>
+            <a
+              href={ebpfUrl}
+              className="px-2.5 py-0.5 rounded-full border border-emerald-500/35 bg-emerald-500/10 text-emerald-300 hover:border-emerald-400 hover:text-emerald-200 transition-colors"
+            >
+              eBPF &amp; XDP Lab
             </a>
           </nav>
           <a
