@@ -2,6 +2,7 @@ import { useState, useCallback, useEffect } from 'react';
 import type { LevelId, LevelStatus, GameState } from '@/types';
 
 const STORAGE_KEY = 'aslr-simulator-progress';
+const FREE_EXPLORE_KEY = 'aslr-free-explore';
 const VALID_LEVEL_IDS: readonly LevelId[] = [1, 2, 3, 4, 5];
 const VALID_STATUSES: readonly LevelStatus[] = ['locked', 'available', 'in_progress', 'completed'];
 
@@ -82,6 +83,26 @@ function saveProgress(state: GameState): void {
 
 export function useProgress() {
   const [gameState, setGameState] = useState<GameState>(loadProgress);
+  const [freeExplore, setFreeExplore] = useState<boolean>(() => {
+    try {
+      const saved = localStorage.getItem(FREE_EXPLORE_KEY);
+      return saved === null ? true : saved === '1';
+    } catch {
+      return true;
+    }
+  });
+
+  const toggleFreeExplore = useCallback(() => {
+    setFreeExplore((prev) => {
+      const next = !prev;
+      try {
+        localStorage.setItem(FREE_EXPLORE_KEY, next ? '1' : '0');
+      } catch {
+        // ignore quota/private-mode errors
+      }
+      return next;
+    });
+  }, []);
 
   // Save to localStorage on change
   useEffect(() => {
@@ -176,6 +197,8 @@ export function useProgress() {
 
   return {
     gameState,
+    freeExplore,
+    toggleFreeExplore,
     getLevelStatuses,
     completeLevel,
     startLevel,

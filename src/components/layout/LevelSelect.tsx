@@ -4,10 +4,12 @@ import { Card, Button } from '@/components/common';
 
 interface LevelSelectProps {
   levelStatuses: Record<LevelId, LevelStatus>;
+  freeExplore: boolean;
+  onToggleFreeExplore: () => void;
   onSelectLevel: (levelId: LevelId) => void;
 }
 
-export function LevelSelect({ levelStatuses, onSelectLevel }: LevelSelectProps) {
+export function LevelSelect({ levelStatuses, freeExplore, onToggleFreeExplore, onSelectLevel }: LevelSelectProps) {
   const levels = Object.values(LEVEL_CONFIGS);
   const completedCount = levels.filter((lvl) => levelStatuses[lvl.id] === 'completed').length;
   const completionPct = Math.round((completedCount / levels.length) * 100);
@@ -112,14 +114,28 @@ export function LevelSelect({ levelStatuses, onSelectLevel }: LevelSelectProps) 
 
       {/* Level grid */}
       <div className="max-w-6xl mx-auto px-4 py-12">
-        <h2 className="text-2xl font-bold text-text-primary font-mono mb-8">
-          Select a Level
-        </h2>
+        <div className="flex items-center justify-between gap-3 flex-wrap mb-8">
+          <h2 className="text-2xl font-bold text-text-primary font-mono">
+            Select a Level
+          </h2>
+          <button
+            type="button"
+            onClick={onToggleFreeExplore}
+            className={`px-3 py-1.5 rounded-lg border text-xs font-mono transition-colors ${
+              freeExplore
+                ? 'border-accent-success/50 bg-accent-success/15 text-accent-success'
+                : 'border-border-color bg-bg-secondary text-text-secondary hover:text-text-primary'
+            }`}
+          >
+            {freeExplore ? 'Free Explore: ON (All Unlocked)' : 'Guided Mode (Sequential)'}
+          </button>
+        </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {levels.map((level) => {
             const status = levelStatuses[level.id];
-            const isPlayable = status !== 'locked';
+            const effectiveStatus: LevelStatus = freeExplore && status === 'locked' ? 'available' : status;
+            const isPlayable = freeExplore || status !== 'locked';
 
             return (
               <Card
@@ -141,18 +157,18 @@ export function LevelSelect({ levelStatuses, onSelectLevel }: LevelSelectProps) 
                       <span className="text-3xl font-bold text-text-secondary font-mono">
                         {level.id}
                       </span>
-                      {getStatusIcon(status)}
+                      {getStatusIcon(effectiveStatus)}
                     </div>
                     <span
                       className={`
                         text-xs px-2 py-1 rounded
-                        ${status === 'completed' ? 'bg-accent-success/20 text-accent-success' : ''}
-                        ${status === 'in_progress' ? 'bg-accent-warning/20 text-accent-warning' : ''}
-                        ${status === 'available' ? 'bg-accent-primary/20 text-accent-primary' : ''}
-                        ${status === 'locked' ? 'bg-bg-secondary text-text-secondary' : ''}
+                        ${effectiveStatus === 'completed' ? 'bg-accent-success/20 text-accent-success' : ''}
+                        ${effectiveStatus === 'in_progress' ? 'bg-accent-warning/20 text-accent-warning' : ''}
+                        ${effectiveStatus === 'available' ? 'bg-accent-primary/20 text-accent-primary' : ''}
+                        ${effectiveStatus === 'locked' ? 'bg-bg-secondary text-text-secondary' : ''}
                       `}
                     >
-                      {getStatusText(status)}
+                      {freeExplore && status === 'locked' ? 'Open (Free Explore)' : getStatusText(effectiveStatus)}
                     </span>
                   </div>
 

@@ -24,7 +24,7 @@ type View = 'menu' | 'level';
 function App() {
   const [view, setView] = useState<View>('menu');
   const [selectedLevel, setSelectedLevel] = useState<LevelId | null>(null);
-  const { getLevelStatuses, completeLevel, startLevel } = useProgress();
+  const { getLevelStatuses, completeLevel, startLevel, freeExplore, toggleFreeExplore } = useProgress();
 
   // Handle level selection from menu
   const handleSelectLevel = useCallback(
@@ -91,6 +91,8 @@ function App() {
       {view === 'menu' ? (
         <LevelSelect
           levelStatuses={getLevelStatuses()}
+          freeExplore={freeExplore}
+          onToggleFreeExplore={toggleFreeExplore}
           onSelectLevel={handleSelectLevel}
         />
       ) : (

@@ -11,7 +11,7 @@ export function Header({ currentLevel, onHomeClick }: HeaderProps) {
   const isSuite = import.meta.env.BASE_URL.startsWith('/labs/');
   const portalUrl = isSuite ? '/' : 'https://low-level-labs.org/';
   const kaslrUrl = isSuite ? '/labs/kaslr/' : 'https://low-level-labs.org/labs/kaslr/';
-  const ebpfUrl = isSuite ? '/#ebpf' : 'https://low-level-labs.org/#ebpf';
+  const ebpfUrl = isSuite ? '/labs/ebpf/' : 'https://low-level-labs.org/labs/ebpf/';
   const contactUrl = `${portalUrl}#contact`;
 
   useEffect(() => {
