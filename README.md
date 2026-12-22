@@ -1,5 +1,7 @@
 # ASLR Bypass Simulator
 
+Live demo: **[https://low-level-labs.org/labs/aslr/](https://low-level-labs.org/labs/aslr/)** • Part of **[Low-Level Labs](https://low-level-labs.org)**
+
 An interactive educational web application for learning ASLR (Address Space Layout Randomization) bypass techniques. This simulator provides a safe, client-side environment to understand memory exploitation concepts used in offensive security.
 
 ## Features
@@ -27,17 +29,11 @@ An interactive educational web application for learning ASLR (Address Space Layo
 ## Getting Started
 
 ```bash
-# Install dependencies
-npm install
-
-# Start development server
-npm run dev
+# One-command local start
+npm install && npm run dev
 
 # Build for production
 npm run build
-
-# Preview production build
-npm run preview
 ```
 
 ## Security
@@ -55,15 +51,13 @@ This application is designed with security as a priority:
 
 ```
 Content-Security-Policy:
-  default-src 'self';
+  default-src 'none';
   script-src 'self';
-  style-src 'self' 'unsafe-inline' https://fonts.googleapis.com;
-  font-src 'self' https://fonts.gstatic.com;
+  style-src 'self';
   img-src 'self' data:;
-  connect-src 'self';
+  base-uri 'none';
+  form-action 'none';
   frame-ancestors 'none';
-  base-uri 'self';
-  form-action 'self';
 ```
 
 ### Input Sanitization
