@@ -12,6 +12,8 @@ export function Header({ currentLevel, onHomeClick }: HeaderProps) {
   const portalUrl = isSuite ? '/' : 'https://low-level-labs.org/';
   const kaslrUrl = isSuite ? '/labs/kaslr/' : 'https://low-level-labs.org/labs/kaslr/';
   const ebpfUrl = isSuite ? '/labs/ebpf/' : 'https://low-level-labs.org/labs/ebpf/';
+  const researchUrl = isSuite ? '/research/' : 'https://low-level-labs.org/research/';
+  const writeupUrl = isSuite ? '/writeups/tls-serverhello/' : 'https://low-level-labs.org/writeups/tls-serverhello/';
   const contactUrl = `${portalUrl}#contact`;
 
   useEffect(() => {
@@ -42,7 +44,7 @@ export function Header({ currentLevel, onHomeClick }: HeaderProps) {
               href={portalUrl}
               className="px-2.5 py-0.5 rounded-full border border-transparent hover:border-border-color hover:text-text-primary transition-colors"
             >
-              ScopeScan Engine
+              Audit Engine
             </a>
             <span className="px-2.5 py-0.5 rounded-full border border-accent-primary/50 bg-accent-primary/15 text-text-primary font-bold">
               &bull; ASLR Lab
@@ -55,9 +57,21 @@ export function Header({ currentLevel, onHomeClick }: HeaderProps) {
             </a>
             <a
               href={ebpfUrl}
-              className="px-2.5 py-0.5 rounded-full border border-emerald-500/35 bg-emerald-500/10 text-emerald-300 hover:border-emerald-400 hover:text-emerald-200 transition-colors"
+              className="px-2.5 py-0.5 rounded-full border border-transparent hover:border-border-color hover:text-text-primary transition-colors"
             >
               eBPF &amp; XDP Lab
+            </a>
+            <a
+              href={researchUrl}
+              className="px-2.5 py-0.5 rounded-full border border-transparent hover:border-border-color hover:text-text-primary transition-colors"
+            >
+              Research
+            </a>
+            <a
+              href={writeupUrl}
+              className="px-2.5 py-0.5 rounded-full border border-transparent hover:border-border-color hover:text-text-primary transition-colors"
+            >
+              Writeup
             </a>
           </nav>
           <a
@@ -65,7 +79,7 @@ export function Header({ currentLevel, onHomeClick }: HeaderProps) {
             className="hover:text-text-primary transition-colors"
             title="Contact & Author Profile"
           >
-            engineered by{' '}
+            by{' '}
             <strong className="text-text-primary underline decoration-accent-primary/50 underline-offset-2">
               the 0utspoken
             </strong>
