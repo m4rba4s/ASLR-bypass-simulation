@@ -12,6 +12,8 @@ export function Header({ currentLevel, onHomeClick }: HeaderProps) {
   const portalUrl = isSuite ? '/' : 'https://low-level-labs.org/';
   const kaslrUrl = isSuite ? '/labs/kaslr/' : 'https://low-level-labs.org/labs/kaslr/';
   const ebpfUrl = isSuite ? '/labs/ebpf/' : 'https://low-level-labs.org/labs/ebpf/';
+  const fwlabUrl = isSuite ? '/labs/fwlab/' : 'https://low-level-labs.org/labs/fwlab/';
+  const uarchUrl = isSuite ? '/labs/uarch/' : 'https://low-level-labs.org/labs/uarch/';
   const researchUrl = isSuite ? '/research/' : 'https://low-level-labs.org/research/';
   const writeupUrl = isSuite ? '/writeups/tls-serverhello/' : 'https://low-level-labs.org/writeups/tls-serverhello/';
   const contactUrl = `${portalUrl}#contact`;
@@ -39,37 +41,55 @@ export function Header({ currentLevel, onHomeClick }: HeaderProps) {
               6D 65 6C 74 69 6E 67 5F 72 65 61 6C 69 74 79
             </span>
           </a>
-          <nav className="flex items-center gap-1.5 flex-wrap" aria-label="Low-Level Labs Suite">
+          <nav
+            className="flex items-center gap-1.5 flex-nowrap sm:flex-wrap max-w-full overflow-x-auto sm:overflow-visible pb-0.5 sm:pb-0"
+            aria-label="Low-Level Labs Suite"
+          >
             <a
               href={portalUrl}
-              className="px-2.5 py-0.5 rounded-full border border-transparent hover:border-border-color hover:text-text-primary transition-colors"
+              className="px-2.5 py-0.5 rounded-full border border-transparent hover:border-border-color hover:text-text-primary transition-colors shrink-0 whitespace-nowrap"
             >
               Audit Engine
             </a>
-            <span className="px-2.5 py-0.5 rounded-full border border-accent-primary/50 bg-accent-primary/15 text-text-primary font-bold">
+            <span
+              className="px-2.5 py-0.5 rounded-full border border-accent-primary/50 bg-accent-primary/15 text-text-primary font-bold shrink-0 whitespace-nowrap"
+              aria-current="page"
+            >
               &bull; ASLR Lab
             </span>
             <a
               href={kaslrUrl}
-              className="px-2.5 py-0.5 rounded-full border border-transparent hover:border-border-color hover:text-text-primary transition-colors"
+              className="px-2.5 py-0.5 rounded-full border border-transparent hover:border-border-color hover:text-text-primary transition-colors shrink-0 whitespace-nowrap"
             >
               KASLR Lab
             </a>
             <a
               href={ebpfUrl}
-              className="px-2.5 py-0.5 rounded-full border border-transparent hover:border-border-color hover:text-text-primary transition-colors"
+              className="px-2.5 py-0.5 rounded-full border border-transparent hover:border-border-color hover:text-text-primary transition-colors shrink-0 whitespace-nowrap"
             >
               eBPF &amp; XDP Lab
             </a>
             <a
+              href={fwlabUrl}
+              className="px-2.5 py-0.5 rounded-full border border-transparent hover:border-border-color hover:text-text-primary transition-colors shrink-0 whitespace-nowrap"
+            >
+              Firmware Lab
+            </a>
+            <a
+              href={uarchUrl}
+              className="px-2.5 py-0.5 rounded-full border border-transparent hover:border-border-color hover:text-text-primary transition-colors shrink-0 whitespace-nowrap"
+            >
+              uArch &amp; JIT
+            </a>
+            <a
               href={researchUrl}
-              className="px-2.5 py-0.5 rounded-full border border-transparent hover:border-border-color hover:text-text-primary transition-colors"
+              className="px-2.5 py-0.5 rounded-full border border-transparent hover:border-border-color hover:text-text-primary transition-colors shrink-0 whitespace-nowrap"
             >
               Research
             </a>
             <a
               href={writeupUrl}
-              className="px-2.5 py-0.5 rounded-full border border-transparent hover:border-border-color hover:text-text-primary transition-colors"
+              className="px-2.5 py-0.5 rounded-full border border-transparent hover:border-border-color hover:text-text-primary transition-colors shrink-0 whitespace-nowrap"
             >
               Writeup
             </a>
