@@ -18,7 +18,6 @@ The key insight is that printf() reads arguments from the stack. If we control t
     ],
     realWorldExamples: [
       'CVE-2012-0809: sudo format string vulnerability allowed local privilege escalation',
-      'CVE-2020-9273: ProFTPD format string bug in mod_copy module',
     ],
   },
   2: {
@@ -55,7 +54,7 @@ This technique is why 64-bit systems are strongly recommended for security-criti
       'Watch the attempt counter and probability indicator as you attack',
     ],
     realWorldExamples: [
-      'Apache Struts CVE-2017-5638 was successfully exploited on 32-bit systems using ASLR brute force',
+      'Shacham et al., "On the Effectiveness of Address-Space Randomization" (CCS 2004): demonstrated practical brute-force bypass of 32-bit ASLR against Apache httpd in minutes',
       'Many IoT devices run 32-bit Linux with weak ASLR, making them vulnerable to brute force attacks',
     ],
   },
@@ -102,7 +101,7 @@ This represents a realistic modern exploitation scenario against a protected bin
     ],
     realWorldExamples: [
       'Most modern CTF pwn challenges follow this exact pattern',
-      'Real-world vulnerabilities like CVE-2021-3156 (sudo Baron Samedit) used similar techniques',
+      'Two-stage infoleak + ROP chains remain a standard pattern against ASLR + NX userland binaries (especially when Full RELRO is disabled or after leaking a libc/stack pointer)',
     ],
   },
 };
