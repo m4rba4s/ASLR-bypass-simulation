@@ -29,78 +29,78 @@ export function Header({ currentLevel, onHomeClick }: HeaderProps) {
 
   return (
     <>
-      <div className="bg-[#070b13] border-b border-border-color/80 text-[11px] font-mono text-text-secondary">
-        <div className="max-w-7xl mx-auto px-4 py-1.5 flex items-center justify-between gap-2 flex-wrap">
+      <div className="max-w-[1380px] w-full mx-auto px-[10px] pt-[10px] md:px-5 md:pt-[18px]">
+        <div className="bg-[rgba(9,14,24,0.92)] border border-[#1a2538] rounded-[10px] px-[10px] py-[7px] md:px-[14px] md:py-[6px] mb-[10px] flex items-center justify-between flex-wrap gap-[6px] md:gap-2 font-mono text-[0.71rem] text-[#8fa3bc]">
           <a
             href={portalUrl}
-            className="flex flex-col leading-tight hover:text-text-primary transition-colors"
+            className="flex flex-col leading-[1.15] text-inherit hover:opacity-85 transition-opacity"
             title="Return to Low-Level Labs Home"
           >
             <span>LOW-LEVEL-LABS.ORG</span>
-            <span className="text-[9px] tracking-[0.08em] text-text-secondary/60 mt-0.5">
+            <span className="text-[0.58rem] tracking-[0.08em] text-[rgba(143,163,188,0.62)] mt-[2px]">
               6D 65 6C 74 69 6E 67 5F 72 65 61 6C 69 74 79
             </span>
           </a>
           <nav
-            className="flex items-center gap-1.5 flex-nowrap sm:flex-wrap max-w-full overflow-x-auto sm:overflow-visible pb-0.5 sm:pb-0"
+            className="flex items-center gap-[6px] flex-nowrap md:flex-wrap w-full md:w-auto max-w-full overflow-x-auto md:overflow-visible pb-[2px] md:pb-0"
             aria-label="Low-Level Labs Suite"
           >
             <a
               href={portalUrl}
-              className="px-2.5 py-0.5 rounded-full border border-transparent hover:border-border-color hover:text-text-primary transition-colors shrink-0 whitespace-nowrap"
+              className="px-[9px] py-[3px] rounded-full border border-transparent hover:border-[#223047] hover:bg-white/[0.03] hover:text-[#eef4fb] transition-all shrink-0 whitespace-nowrap"
             >
               Audit Engine
             </a>
             <span
-              className="px-2.5 py-0.5 rounded-full border border-accent-primary/50 bg-accent-primary/15 text-text-primary font-bold shrink-0 whitespace-nowrap"
+              className="px-[9px] py-[3px] rounded-full border border-[rgba(56,189,248,0.5)] bg-[rgba(56,189,248,0.14)] text-[#e0f2fe] font-bold shrink-0 whitespace-nowrap"
               aria-current="page"
             >
               &bull; ASLR Lab
             </span>
             <a
               href={kaslrUrl}
-              className="px-2.5 py-0.5 rounded-full border border-transparent hover:border-border-color hover:text-text-primary transition-colors shrink-0 whitespace-nowrap"
+              className="px-[9px] py-[3px] rounded-full border border-transparent hover:border-[#223047] hover:bg-white/[0.03] hover:text-[#eef4fb] transition-all shrink-0 whitespace-nowrap"
             >
               KASLR Lab
             </a>
             <a
               href={ebpfUrl}
-              className="px-2.5 py-0.5 rounded-full border border-transparent hover:border-border-color hover:text-text-primary transition-colors shrink-0 whitespace-nowrap"
+              className="px-[9px] py-[3px] rounded-full border border-transparent hover:border-[#223047] hover:bg-white/[0.03] hover:text-[#eef4fb] transition-all shrink-0 whitespace-nowrap"
             >
               eBPF &amp; XDP Lab
             </a>
             <a
               href={fwlabUrl}
-              className="px-2.5 py-0.5 rounded-full border border-transparent hover:border-border-color hover:text-text-primary transition-colors shrink-0 whitespace-nowrap"
+              className="px-[9px] py-[3px] rounded-full border border-transparent hover:border-[#223047] hover:bg-white/[0.03] hover:text-[#eef4fb] transition-all shrink-0 whitespace-nowrap"
             >
               Firmware Lab
             </a>
             <a
               href={uarchUrl}
-              className="px-2.5 py-0.5 rounded-full border border-transparent hover:border-border-color hover:text-text-primary transition-colors shrink-0 whitespace-nowrap"
+              className="px-[9px] py-[3px] rounded-full border border-transparent hover:border-[#223047] hover:bg-white/[0.03] hover:text-[#eef4fb] transition-all shrink-0 whitespace-nowrap"
             >
               uArch &amp; JIT
             </a>
             <a
               href={researchUrl}
-              className="px-2.5 py-0.5 rounded-full border border-transparent hover:border-border-color hover:text-text-primary transition-colors shrink-0 whitespace-nowrap"
+              className="px-[9px] py-[3px] rounded-full border border-transparent hover:border-[#223047] hover:bg-white/[0.03] hover:text-[#eef4fb] transition-all shrink-0 whitespace-nowrap"
             >
               Research
             </a>
             <a
               href={writeupUrl}
-              className="px-2.5 py-0.5 rounded-full border border-transparent hover:border-border-color hover:text-text-primary transition-colors shrink-0 whitespace-nowrap"
+              className="px-[9px] py-[3px] rounded-full border border-transparent hover:border-[#223047] hover:bg-white/[0.03] hover:text-[#eef4fb] transition-all shrink-0 whitespace-nowrap"
             >
               Writeup
             </a>
           </nav>
           <a
             href={contactUrl}
-            className="hover:text-text-primary transition-colors"
+            className="inline-block px-2 py-[2px] rounded-full border border-transparent text-[#8fa3bc] hover:text-[#eef4fb] hover:border-[rgba(56,189,248,0.45)] hover:bg-[rgba(56,189,248,0.1)] transition-all"
             title="Contact & Author Profile"
           >
             by{' '}
-            <strong className="text-text-primary underline decoration-accent-primary/50 underline-offset-2">
+            <strong className="text-[#eef4fb] underline decoration-[rgba(56,189,248,0.55)] underline-offset-2">
               the 0utspoken
             </strong>
           </a>
