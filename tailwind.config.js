@@ -15,7 +15,7 @@ export default {
         'accent-danger': '#ef4444',
         'accent-warning': '#f59e0b',
         'text-primary': '#eef4fb',
-        'text-secondary': '#8fa3bc',
+        'text-secondary': '#9eb3cc',
         'border-color': '#223047',
       },
       fontFamily: {

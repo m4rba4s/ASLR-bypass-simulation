@@ -86,7 +86,7 @@ export function LevelSelect({ levelStatuses, freeExplore, onToggleFreeExplore, o
     <div className="min-h-screen bg-transparent">
       {/* Hero section */}
       <div className="max-w-[1380px] mx-auto px-[10px] md:px-5">
-        <div className="bg-[linear-gradient(180deg,rgba(15,22,35,0.92),rgba(11,17,28,0.95))] border border-[#223047] border-t-2 border-t-[#38bdf8]/70 rounded-[14px] px-6 py-8 sm:py-10 text-center shadow-[0_18px_42px_rgba(0,0,0,0.35)]">
+        <div className="bg-[linear-gradient(180deg,rgba(15,22,35,0.92),rgba(11,17,28,0.95))] border border-[#223047] rounded-[14px] px-6 py-8 sm:py-10 text-center shadow-[0_18px_42px_rgba(0,0,0,0.35)]">
           <div className="max-w-3xl mx-auto">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-accent-primary/30 bg-accent-primary/10 text-accent-primary font-mono text-xs mb-4">
             USERLAND MEMORY EXPLOITATION LAB &bull; {completedCount}/{levels.length} CLEARED
@@ -144,7 +144,7 @@ export function LevelSelect({ levelStatuses, freeExplore, onToggleFreeExplore, o
                 key={level.id}
                 className={`
                   transition-all duration-200 border-t-2
-                  ${status === 'completed' ? 'border-t-accent-success' : isPlayable ? 'border-t-accent-primary/70' : 'border-t-border-color'}
+                  ${status === 'completed' ? 'border-t-accent-success' : isPlayable ? 'border-t-[#223047]' : 'border-t-border-color'}
                   ${isPlayable ? 'hover:border-accent-primary hover:shadow-lg hover:shadow-accent-primary/10 cursor-pointer' : 'opacity-60'}
                 `}
                 padding="none"
