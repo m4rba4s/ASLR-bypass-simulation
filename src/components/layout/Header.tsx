@@ -16,7 +16,6 @@ export function Header({ currentLevel, onHomeClick }: HeaderProps) {
   const uarchUrl = isSuite ? '/labs/uarch/' : 'https://low-level-labs.org/labs/uarch/';
   const researchUrl = isSuite ? '/research/' : 'https://low-level-labs.org/research/';
   const writeupUrl = isSuite ? '/writeups/tls-serverhello/' : 'https://low-level-labs.org/writeups/tls-serverhello/';
-  const contactUrl = `${portalUrl}#contact`;
 
   useEffect(() => {
     if (!showHelp) return;
@@ -67,13 +66,6 @@ export function Header({ currentLevel, onHomeClick }: HeaderProps) {
               Writeup
             </a>
           </nav>
-          <a
-            href={contactUrl}
-            className="suite-author"
-            title="Contact & Author Profile"
-          >
-            by <strong>the 0utspoken</strong>
-          </a>
         </div>
       </div>
 
