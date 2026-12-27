@@ -71,7 +71,7 @@ export function getRegionColor(region: MemoryRegion): string {
   const colors: Record<MemoryRegion, string> = {
     stack: '#ef4444', // red
     heap: '#22c55e', // green
-    libc: '#6366f1', // indigo
+    libc: '#38bdf8', // cyan accent
     binary: '#f59e0b', // amber
     vdso: '#8b5cf6', // purple
   };

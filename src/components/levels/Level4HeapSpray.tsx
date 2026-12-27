@@ -85,7 +85,7 @@ export function Level4HeapSpray({ onComplete, onBack }: Level4HeapSprayProps) {
     : 0;
 
   return (
-    <div className="min-h-screen bg-bg-primary p-6">
+    <div className="min-h-screen bg-transparent p-6">
       {/* Header */}
       <div className="flex items-center justify-between mb-6">
         <div>

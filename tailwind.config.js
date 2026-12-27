@@ -7,16 +7,16 @@ export default {
   theme: {
     extend: {
       colors: {
-        'bg-primary': '#0a0a0f',
-        'bg-secondary': '#12121a',
-        'bg-card': '#1a1a24',
-        'accent-primary': '#6366f1',
+        'bg-primary': '#060a10',
+        'bg-secondary': '#0b111c',
+        'bg-card': '#0f1623',
+        'accent-primary': '#38bdf8',
         'accent-success': '#22c55e',
         'accent-danger': '#ef4444',
         'accent-warning': '#f59e0b',
-        'text-primary': '#f1f5f9',
-        'text-secondary': '#94a3b8',
-        'border-color': '#2a2a3a',
+        'text-primary': '#eef4fb',
+        'text-secondary': '#8fa3bc',
+        'border-color': '#223047',
       },
       fontFamily: {
         mono: ['JetBrains Mono', 'Fira Code', 'Monaco', 'Consolas', 'monospace'],

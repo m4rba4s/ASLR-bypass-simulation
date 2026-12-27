@@ -119,7 +119,7 @@ export function MemoryLayoutDiagram({
     ? [
         { name: 'Kernel', start: '0xc0000000', color: '#6b7280', height: 15 },
         { name: 'Stack', start: '0xbfffffff', color: '#ef4444', height: 10 },
-        { name: 'Shared Libs', start: '0xb7000000', color: '#6366f1', height: 15 },
+        { name: 'Shared Libs', start: '0xb7000000', color: '#38bdf8', height: 15 },
         { name: 'Heap', start: '0x08048000+', color: '#22c55e', height: 20 },
         { name: '.bss/.data', start: '', color: '#f59e0b', height: 10 },
         { name: '.text', start: '0x08048000', color: '#f59e0b', height: 10 },
@@ -128,7 +128,7 @@ export function MemoryLayoutDiagram({
     : [
         { name: 'Kernel', start: '0xffff800000000000', color: '#6b7280', height: 10 },
         { name: 'Stack', start: '0x7fffffffffff', color: '#ef4444', height: 8 },
-        { name: 'Shared Libs', start: '0x7f0000000000', color: '#6366f1', height: 15 },
+        { name: 'Shared Libs', start: '0x7f0000000000', color: '#38bdf8', height: 15 },
         { name: 'Heap', start: '(after binary)', color: '#22c55e', height: 20 },
         { name: 'Binary (PIE)', start: '0x555555550000', color: '#f59e0b', height: 12 },
         { name: 'Reserved', start: '0x000000000000', color: '#374151', height: 35 },

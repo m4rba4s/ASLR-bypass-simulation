@@ -10,7 +10,7 @@ interface GameLayoutProps {
 
 export function GameLayout({ children, currentLevel, onHomeClick }: GameLayoutProps) {
   return (
-    <div className="min-h-screen bg-bg-primary">
+    <div className="min-h-screen bg-transparent">
       <Header currentLevel={currentLevel} onHomeClick={onHomeClick} />
       <main>{children}</main>
     </div>

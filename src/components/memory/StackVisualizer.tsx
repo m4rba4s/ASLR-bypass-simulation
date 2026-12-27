@@ -48,7 +48,7 @@ export function StackVisualizer({
                 style={{
                   backgroundColor:
                     region === 'libc'
-                      ? '#6366f1'
+                      ? '#38bdf8'
                       : region === 'stack'
                       ? '#ef4444'
                       : region === 'heap'

@@ -83,7 +83,7 @@ export function LevelSelect({ levelStatuses, freeExplore, onToggleFreeExplore, o
   };
 
   return (
-    <div className="min-h-screen bg-bg-primary">
+    <div className="min-h-screen bg-transparent">
       {/* Hero section */}
       <div className="bg-gradient-to-b from-bg-secondary via-bg-secondary/60 to-bg-primary border-b border-border-color/60 py-14 px-4">
         <div className="max-w-4xl mx-auto text-center">

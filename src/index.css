@@ -11,8 +11,19 @@
   -moz-osx-font-smoothing: grayscale;
 }
 
+html {
+  background-color: #060a10;
+}
+
 body {
-  @apply bg-bg-primary text-text-primary;
+  @apply text-text-primary;
+  background-color: #060a10;
+  background-image:
+    radial-gradient(circle at 12% 0%, rgba(56, 189, 248, 0.14), transparent 38%),
+    radial-gradient(circle at 88% 4%, rgba(34, 197, 94, 0.10), transparent 35%),
+    linear-gradient(rgba(56, 189, 248, 0.028) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(56, 189, 248, 0.028) 1px, transparent 1px);
+  background-size: auto, auto, 40px 40px, 40px 40px;
   min-height: 100vh;
   overflow-x: hidden;
 }
@@ -56,7 +67,7 @@ input[type='range']::-webkit-slider-runnable-track {
 
 input[type='range']::-webkit-slider-thumb {
   @apply appearance-none w-4 h-4 bg-accent-primary rounded-full -mt-1;
-  box-shadow: 0 0 10px rgba(99, 102, 241, 0.5);
+  box-shadow: 0 0 10px rgba(56, 189, 248, 0.45);
 }
 
 input[type='range']::-moz-range-track {
@@ -65,7 +76,7 @@ input[type='range']::-moz-range-track {
 
 input[type='range']::-moz-range-thumb {
   @apply w-4 h-4 bg-accent-primary rounded-full border-none;
-  box-shadow: 0 0 10px rgba(99, 102, 241, 0.5);
+  box-shadow: 0 0 10px rgba(56, 189, 248, 0.45);
 }
 
 /* Grid utilities */
@@ -84,10 +95,10 @@ input[type='range']::-moz-range-thumb {
 /* Animation utilities */
 @keyframes pulse-glow {
   0%, 100% {
-    box-shadow: 0 0 20px rgba(99, 102, 241, 0.3);
+    box-shadow: 0 0 20px rgba(56, 189, 248, 0.25);
   }
   50% {
-    box-shadow: 0 0 40px rgba(99, 102, 241, 0.6);
+    box-shadow: 0 0 40px rgba(56, 189, 248, 0.45);
   }
 }
 
