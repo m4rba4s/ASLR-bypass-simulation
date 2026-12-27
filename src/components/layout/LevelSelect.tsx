@@ -85,8 +85,9 @@ export function LevelSelect({ levelStatuses, freeExplore, onToggleFreeExplore, o
   return (
     <div className="min-h-screen bg-transparent">
       {/* Hero section */}
-      <div className="bg-gradient-to-b from-bg-secondary via-bg-secondary/60 to-bg-primary border-b border-border-color/60 py-14 px-4">
-        <div className="max-w-4xl mx-auto text-center">
+      <div className="max-w-[1380px] mx-auto px-[10px] md:px-5">
+        <div className="bg-[linear-gradient(180deg,rgba(15,22,35,0.92),rgba(11,17,28,0.95))] border border-[#223047] border-t-2 border-t-[#38bdf8]/70 rounded-[14px] px-6 py-8 sm:py-10 text-center shadow-[0_18px_42px_rgba(0,0,0,0.35)]">
+          <div className="max-w-3xl mx-auto">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-accent-primary/30 bg-accent-primary/10 text-accent-primary font-mono text-xs mb-4">
             USERLAND MEMORY EXPLOITATION LAB &bull; {completedCount}/{levels.length} CLEARED
           </div>
@@ -109,11 +110,12 @@ export function LevelSelect({ levelStatuses, freeExplore, onToggleFreeExplore, o
               <span className="text-accent-warning text-xs sm:text-sm font-mono">Strict CSP Sandbox</span>
             </div>
           </div>
+          </div>
         </div>
       </div>
 
       {/* Level grid */}
-      <div className="max-w-6xl mx-auto px-4 py-12">
+      <div className="max-w-[1380px] mx-auto px-[10px] md:px-5 py-7">
         <div className="flex items-center justify-between gap-3 flex-wrap mb-8">
           <h2 className="text-2xl font-bold text-text-primary font-mono">
             Select a Level

@@ -107,8 +107,8 @@ export function Header({ currentLevel, onHomeClick }: HeaderProps) {
         </div>
       </div>
 
-      <header className="bg-bg-secondary/95 backdrop-blur border-b border-border-color">
-        <div className="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between gap-3 flex-wrap">
+      <div className="max-w-[1380px] w-full mx-auto px-[10px] md:px-5 mb-3">
+        <header className="bg-[linear-gradient(180deg,rgba(15,22,35,0.92),rgba(11,17,28,0.95))] backdrop-blur border border-[#223047] rounded-[14px] px-4 py-3 flex items-center justify-between gap-3 flex-wrap shadow-[0_18px_42px_rgba(0,0,0,0.35)]">
           {/* Logo and title */}
           <button
             onClick={onHomeClick}
@@ -181,8 +181,8 @@ export function Header({ currentLevel, onHomeClick }: HeaderProps) {
               </svg>
             </button>
           </div>
-        </div>
-      </header>
+        </header>
+      </div>
 
       {showHelp && (
         <div
