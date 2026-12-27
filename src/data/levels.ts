@@ -25,20 +25,18 @@ The key insight is that printf() reads arguments from the stack. If we control t
     id: 2,
     title: 'Partial Overwrite',
     subtitle: 'Exploiting page-aligned addresses',
-    description: `ASLR randomizes the base addresses of memory regions, but it operates at page granularity (4KB = 0x1000 bytes). This means the lower 12 bits (3 hex digits) of any address are NOT randomized.
+    description: `ASLR randomizes the base addresses of memory regions, but it operates at page granularity (4KB = 0x1000 bytes). This means the lower 12 bits (3 hex digits) of any address have zero entropy and are NOT randomized.
 
-If you can perform a partial overwrite of a return address or function pointer, you only need to modify the non-randomized portion. This technique works best when the target address shares the same upper bytes as the original.
-
-For example, if a return address is 0x7f2a8c4b1234 and there's a useful gadget at 0x7f2a8c4b5678, you only need to overwrite the last 2 bytes (0x1234 → 0x5678).`,
+A 1-byte overwrite (lower 8 bits) stays entirely inside the fixed page offset and is deterministic (e.g. 0x7f2a8c4b1234 → 0x7f2a8c4b1278). Overwriting 2 bytes (16 bits = 4 hex digits, e.g. 0x…1234 → 0x…5678) also touches bits 12–15, which are randomized by ASLR — without an info leak, that nibble gives a 1/16 (6.25%) chance of success.`,
     objective: 'Redirect execution to the win() function by overwriting only the last 2 bytes of the return address',
     hints: [
       'Look at the current return address and the win() function address - notice they share the same upper bytes',
-      'You only need to overwrite the lower 12-16 bits (last 2-4 hex digits)',
+      'The lower 12 bits (3 hex digits) have zero entropy; overwriting 12–16 bits (3–4 hex digits, 2 bytes) touches 4 randomized bits (1/16 chance without a leak)',
       'Enter the bytes in little-endian order (LSB first)',
     ],
     realWorldExamples: [
       'Partial overwrites are commonly used in heap exploitation when full ASLR bypass is not available',
-      'PIE binaries often have low entropy in the lower bits, making partial overwrites viable',
+      'PIE binaries have zero entropy in the lower 12 bits (4KB page alignment), making 1-byte deterministic and 2-byte (1/16) partial overwrites viable',
     ],
   },
   3: {
@@ -47,13 +45,13 @@ For example, if a return address is 0x7f2a8c4b1234 and there's a useful gadget a
     subtitle: 'Exploiting low entropy on 32-bit systems',
     description: `32-bit systems have significantly less address space than 64-bit systems, resulting in lower ASLR entropy. On many 32-bit Linux systems, ASLR only provides 8-12 bits of entropy for various memory regions.
 
-With only 8 bits of entropy, there are only 256 possible base addresses. This means on average, you need only ~128 attempts (50% probability) to guess the correct address. If the target application respawns after crashes, brute-forcing becomes practical.
+With only 8 bits of entropy, there are only 256 possible base addresses. On a fork()-style server that preserves the same address layout across worker crashes (modeled here), you need ~128 sequential attempts on average. If the process instead restarts with fresh ASLR randomization after each crash, each try is independent — averaging 256 attempts, with a 50% cumulative chance at ~177 attempts (1 - (255/256)^177 ≈ 0.5).
 
 This technique is why 64-bit systems are strongly recommended for security-critical applications - they provide 28+ bits of entropy, making brute force computationally infeasible.`,
     objective: 'Successfully brute force the libc base address on a 32-bit system',
     hints: [
       '8 bits of entropy = 2^8 = 256 possible addresses',
-      'On average, you\'ll succeed after trying about half the possibilities',
+      'Preserved layout (fork): ~128 attempts on average; fresh ASLR restart per crash: 256 avg, ~177 for 50% cumulative chance',
       'Watch the attempt counter and probability indicator as you attack',
     ],
     realWorldExamples: [

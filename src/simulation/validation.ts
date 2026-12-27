@@ -128,19 +128,21 @@ export function validateLevel3(
 
   if (isCorrect) {
     const entropy = aslr.getEntropyBits('libc');
-    const expectedAttempts = 2 ** (entropy - 1); // 50% probability point
+    const space = 2 ** entropy;
+    const expectedForkAttempts = 2 ** (entropy - 1);
+    const fiftyPctFresh = Math.ceil(Math.log(0.5) / Math.log(1 - 1 / space));
 
     let message = `SUCCESS after ${attempts} attempts!`;
-    if (attempts < expectedAttempts / 2) {
+    if (attempts < expectedForkAttempts / 2) {
       message += ' (Lucky!)';
-    } else if (attempts > expectedAttempts * 2) {
+    } else if (attempts > expectedForkAttempts * 2) {
       message += ' (Unlucky, but persistence pays off!)';
     }
 
     return {
       isValid: true,
       message,
-      details: `Entropy: ${entropy} bits\nPossible bases: ${2 ** entropy}\nExpected attempts (50%): ${expectedAttempts}`,
+      details: `Entropy: ${entropy} bits\nPossible bases: ${space}\nFork (preserved layout) avg: ~${expectedForkAttempts}\nFresh restart avg: ${space} (50% at ~${fiftyPctFresh})`,
     };
   }
 

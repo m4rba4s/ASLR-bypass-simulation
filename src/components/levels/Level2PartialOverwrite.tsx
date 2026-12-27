@@ -311,19 +311,20 @@ export function Level2PartialOverwrite({ onComplete, onBack }: Level2PartialOver
                 <span className="text-accent-primary"> page granularity (4KB = 0x1000)</span>.
               </p>
               <p>
-                This means the lower 12 bits (3 hex digits) of any address are
-                <span className="text-accent-warning"> NOT randomized</span>.
+                This means the lower 12 bits (3 hex digits) of any address have
+                <span className="text-accent-warning"> ZERO entropy</span> (NOT randomized).
               </p>
               <p>
-                If we can overflow a buffer and partially overwrite a return address,
-                we only need to modify the non-randomized lower bytes to redirect
-                execution to a different function in the same page.
+                A 1-byte overwrite stays fully inside the fixed page offset
+                (deterministic). A 2-byte overwrite (16 bits = 4 hex digits) also
+                modifies bits 12–15 — 4 randomized bits — giving a 1/16 (6.25%)
+                chance without a leak unless that nibble is known or guessed.
               </p>
               <div className="p-3 bg-bg-secondary rounded-lg font-mono text-xs">
                 Original: 0x5555 5555 <span className="text-accent-warning">1234</span><br />
                 Target:   0x5555 5555 <span className="text-accent-success">1337</span><br />
                 <br />
-                Only overwrite last 2 bytes!
+                Last 2 bytes = 12 fixed bits + 4 random bits (1/16 blind)
               </div>
             </div>
           </Card>

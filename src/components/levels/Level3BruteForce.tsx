@@ -355,8 +355,11 @@ export function Level3BruteForce({ onComplete, onBack }: Level3BruteForceProps) 
                 base addresses for libc.
               </p>
               <p>
-                If the application restarts after crashing, we can try all
-                possibilities in a reasonable time (seconds to minutes).
+                With a preserved layout across crashes (<code>fork()</code>),
+                sequential guessing averages <span className="text-accent-primary font-mono">~128</span> attempts.
+                On fresh ASLR restarts per crash, it averages{' '}
+                <span className="text-accent-primary font-mono">256</span> attempts
+                (50% cumulative chance at <span className="text-accent-primary font-mono">~177</span>).
               </p>
               <p className="text-accent-danger">
                 This is why 64-bit systems (with 28+ bits of entropy) are
