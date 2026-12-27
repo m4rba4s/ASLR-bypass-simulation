@@ -101,7 +101,7 @@ This represents a realistic modern exploitation scenario against a protected bin
     ],
     realWorldExamples: [
       'Most modern CTF pwn challenges follow this exact pattern',
-      'Two-stage infoleak + ROP chains remain a standard pattern against ASLR + NX userland binaries (especially when Full RELRO is disabled or after leaking a libc/stack pointer)',
+      'Two-stage infoleak + ROP chains remain a standard pattern against ASLR + NX userland binaries',
     ],
   },
 };
