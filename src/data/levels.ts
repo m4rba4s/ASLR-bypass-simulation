@@ -85,7 +85,7 @@ This technique is particularly effective in browsers and applications that allow
     id: 5,
     title: 'GOT/PLT Leak + ROP Chain',
     subtitle: 'The complete exploitation chain',
-    description: `This is the final challenge combining all previous techniques into a complete exploitation chain:
+    description: `Combine every technique from the previous levels into an end-to-end modern exploit chain: leak a runtime libc address via GOT/PLT, compute the randomized libc base, and build a ROP chain to spawn a shell.
 
 1. **Leak Phase**: Use an information disclosure vulnerability to read the GOT (Global Offset Table) and leak a libc function's runtime address.
 
