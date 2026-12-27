@@ -104,7 +104,7 @@ export function Header({ currentLevel, onHomeClick }: HeaderProps) {
                 ASLR Bypass Simulator
               </h1>
               <p className="text-xs text-text-secondary">
-                Userland Memory Exploitation Lab &bull; by the 0utspoken
+                Userland memory exploitation lab &bull; format strings, partial overwrites, heap spray &amp; ROP &bull; part of Low-Level-Labs
               </p>
             </div>
           </button>

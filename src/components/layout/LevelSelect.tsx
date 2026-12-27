@@ -84,42 +84,22 @@ export function LevelSelect({ levelStatuses, freeExplore, onToggleFreeExplore, o
 
   return (
     <div className="min-h-screen bg-transparent">
-      {/* Hero section */}
-      <div className="max-w-[1380px] mx-auto px-[10px] md:px-5">
-        <div className="bg-[linear-gradient(180deg,rgba(15,22,35,0.92),rgba(11,17,28,0.95))] border border-[#223047] rounded-[14px] px-6 py-8 sm:py-10 text-center shadow-[0_18px_42px_rgba(0,0,0,0.35)]">
-          <div className="max-w-3xl mx-auto">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-accent-primary/30 bg-accent-primary/10 text-accent-primary font-mono text-xs mb-4">
-            USERLAND MEMORY EXPLOITATION LAB &bull; {completedCount}/{levels.length} CLEARED
-          </div>
-          <h1 className="text-3xl sm:text-4xl font-bold text-text-primary font-mono mb-4">
-            ASLR Bypass Simulator
-          </h1>
-          <p className="text-text-secondary text-base sm:text-lg max-w-2xl mx-auto">
-            Learn memory exploitation techniques through interactive challenges.
-            Master format string attacks, partial overwrites, heap spraying, and ROP chains
-            in a safe, simulated environment.
-          </p>
-          <div className="mt-7 flex justify-center gap-3 flex-wrap">
-            <div className="px-4 py-2 bg-accent-success/10 border border-accent-success/30 rounded-lg">
-              <span className="text-accent-success text-xs sm:text-sm font-mono">100% Client-Side</span>
-            </div>
-            <div className="px-4 py-2 bg-accent-primary/10 border border-accent-primary/30 rounded-lg">
-              <span className="text-accent-primary text-xs sm:text-sm font-mono">BigInt Address Space</span>
-            </div>
-            <div className="px-4 py-2 bg-accent-warning/10 border border-accent-warning/30 rounded-lg">
-              <span className="text-accent-warning text-xs sm:text-sm font-mono">Strict CSP Sandbox</span>
-            </div>
-          </div>
-          </div>
-        </div>
-      </div>
-
       {/* Level grid */}
-      <div className="max-w-[1380px] mx-auto px-[10px] md:px-5 py-7">
-        <div className="flex items-center justify-between gap-3 flex-wrap mb-8">
-          <h2 className="text-2xl font-bold text-text-primary font-mono">
-            Select a Level
-          </h2>
+      <div className="max-w-[1380px] mx-auto px-[10px] md:px-5 py-3">
+        <div className="flex items-center justify-between gap-3 flex-wrap mb-5">
+          <div>
+            <div className="flex items-center gap-3 flex-wrap">
+              <h2 className="text-xl sm:text-2xl font-bold text-text-primary font-mono">
+                Select a Level
+              </h2>
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full border border-accent-primary/30 bg-accent-primary/10 text-accent-primary font-mono text-xs">
+                {completedCount}/{levels.length} cleared
+              </span>
+            </div>
+            <p className="text-xs font-mono text-text-secondary mt-1">
+              100% client-side &bull; BigInt 64-bit address space &bull; strict CSP
+            </p>
+          </div>
           <button
             type="button"
             onClick={onToggleFreeExplore}
