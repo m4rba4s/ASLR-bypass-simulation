@@ -9,7 +9,7 @@ export const LEVEL_CONFIGS: Record<LevelId, LevelConfig> = {
 
 In this level, you'll learn how to use format strings to leak memory addresses from the stack. These leaked addresses can reveal the location of libc, the stack, or the binary itself - breaking ASLR.
 
-The key insight is that printf() reads arguments from the stack. If we control the format string, we control how many "arguments" are read, even if they weren't intended to be arguments at all.`,
+The key insight is that printf() reads arguments from the stack. If you control the format string, you control how many "arguments" are read, even if they weren't intended to be arguments at all.`,
     objective: 'Leak the libc base address from the stack using format string specifiers',
     hints: [
       'Start with a simple %p to see what gets leaked from the stack',
@@ -26,7 +26,7 @@ The key insight is that printf() reads arguments from the stack. If we control t
     subtitle: 'Exploiting page-aligned addresses',
     description: `ASLR randomizes the base addresses of memory regions, but it operates at page granularity (4KB = 0x1000 bytes). This means the lower 12 bits (3 hex digits) of any address have zero entropy and are NOT randomized.
 
-A 1-byte overwrite (lower 8 bits) stays entirely inside the fixed page offset and is deterministic (e.g. 0x7f2a8c4b1234 → 0x7f2a8c4b1278). Overwriting 2 bytes (16 bits = 4 hex digits, e.g. 0x…1234 → 0x…5678) also touches bits 12–15, which are randomized by ASLR — without an info leak, that nibble gives a 1/16 (6.25%) chance of success.`,
+A 1-byte overwrite (lower 8 bits) stays entirely inside the fixed page offset and is deterministic (e.g. 0x7f2a8c4b1234 → 0x7f2a8c4b1278). Overwriting 2 bytes (16 bits = 4 hex digits, e.g. 0x…1234 → 0x…5678) also touches bits 12–15, which are randomized by ASLR; without an info leak, that nibble gives a 1/16 (6.25%) chance of success.`,
     objective: 'Redirect execution to the win() function by overwriting only the last 2 bytes of the return address',
     hints: [
       'Look at the current return address and the win() function address - notice they share the same upper bytes',
@@ -44,7 +44,7 @@ A 1-byte overwrite (lower 8 bits) stays entirely inside the fixed page offset an
     subtitle: 'Exploiting low entropy on 32-bit systems',
     description: `32-bit systems have significantly less address space than 64-bit systems, resulting in lower ASLR entropy. On many 32-bit Linux systems, ASLR only provides 8-12 bits of entropy for various memory regions.
 
-With only 8 bits of entropy, there are only 256 possible base addresses. On a fork()-style server that preserves the same address layout across worker crashes (modeled here), you need ~128 sequential attempts on average. If the process instead restarts with fresh ASLR randomization after each crash, each try is independent — averaging 256 attempts, with a 50% cumulative chance at ~177 attempts (1 - (255/256)^177 ≈ 0.5).
+With only 8 bits of entropy, there are only 256 possible base addresses. On a fork()-style server that preserves the same address layout across worker crashes (modeled here), you need ~128 sequential attempts on average. If the process instead restarts with fresh ASLR randomization after each crash, each try is independent, averaging 256 attempts, with a 50% cumulative chance at ~177 attempts (1 - (255/256)^177 ≈ 0.5).
 
 This technique is why 64-bit systems are strongly recommended for security-critical applications - they provide 28+ bits of entropy, making brute force computationally infeasible.`,
     objective: 'Successfully brute force the libc base address on a 32-bit system',
